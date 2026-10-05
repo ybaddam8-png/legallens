@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold claim: one atomic claim judged against one clause",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "contract_id", "clause_text", "clause_span_raw", "claim_text", "label", "mutation", "annotator"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "contract_id": {"type": "string", "minLength": 1},
+    "source_qa_id": {"type": "string", "description": "CUAD question id the clause was taken from."},
+    "clause_text": {"type": "string", "minLength": 1, "description": "Verbatim from the raw CUAD context, whitespace untouched."},
+    "clause_span_raw": {
+      "type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2,
+      "description": "[start, end) char offsets into the RAW CUAD context text. NOT canonical-normalizer offsets."
+    },
+    "claim_text": {"type": "string", "minLength": 1},
+    "label": {"enum": ["supported", "unsupported"]},
+    "mutation": {
+      "enum": ["number", "duration", "party", "negation", null],
+      "description": "How an unsupported claim was made from a supported paraphrase; null for supported claims."
+    },
+    "altered_token": {"type": "string", "minLength": 1, "description": "The changed number or duration as written in claim_text."},
+    "annotator": {"type": "string", "minLength": 1},
+    "smoke_only": {"type": "boolean", "description": "True for seed items: used by the smoke eval only, never in metrics."}
+  },
+  "allOf": [
+    {"if": {"properties": {"label": {"const": "supported"}}}, "then": {"properties": {"mutation": {"const": null}}}},
+    {"if": {"properties": {"label": {"const": "unsupported"}}}, "then": {"properties": {"mutation": {"type": "string"}}}},
+    {"if": {"properties": {"mutation": {"enum": ["number", "duration"]}}, "required": ["mutation"]}, "then": {"required": ["altered_token"]}}
+  ]
+}

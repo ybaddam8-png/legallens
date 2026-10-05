@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold retrieval query: a query and the regulatory chunks that answer it",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "query", "relevant_chunk_ids", "annotator"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "query": {"type": "string", "minLength": 1},
+    "relevant_chunk_ids": {
+      "type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true,
+      "description": "Ids of regulatory chunks (act, section, in_force_from schema, defined with the corpus)."
+    },
+    "annotator": {"type": "string", "minLength": 1},
+    "smoke_only": {"type": "boolean"}
+  }
+}

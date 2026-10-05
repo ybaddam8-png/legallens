@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold conflict pair: two clauses and whether they conflict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "clause_a", "clause_b", "conflict", "rationale", "annotator"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "clause_a": {"$ref": "#/$defs/clause"},
+    "clause_b": {"$ref": "#/$defs/clause"},
+    "conflict": {"type": "boolean"},
+    "rationale": {"type": "string", "minLength": 1},
+    "annotator": {"type": "string", "minLength": 1},
+    "smoke_only": {"type": "boolean"}
+  },
+  "$defs": {
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "clause_text", "clause_span_raw"],
+      "properties": {
+        "contract_id": {"type": "string", "minLength": 1},
+        "clause_text": {"type": "string", "minLength": 1},
+        "clause_span_raw": {
+          "type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2,
+          "description": "[start, end) char offsets into the RAW source text. NOT canonical-normalizer offsets."
+        }
+      }
+    }
+  }
+}

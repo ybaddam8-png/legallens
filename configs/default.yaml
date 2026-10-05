@@ -1,0 +1,5 @@
+llm_backend: gemini
+max_calls_per_job: 150
+daily_call_budget: 500
+max_regenerations: 2
+cache_dir: cache

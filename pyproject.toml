@@ -15,7 +15,7 @@ line-length = 100
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "UP", "B", "C90", "PLR0913", "PLR0915"]
+select = ["E", "F", "I", "N", "UP", "B", "C90", "PLR0913", "PLR0915", "FIX"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gold summary: hand-written reference summary of one clause",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "contract_id", "clause_text", "clause_span_raw", "reference_summary", "annotator"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "contract_id": {"type": "string", "minLength": 1},
+    "clause_text": {"type": "string", "minLength": 1},
+    "clause_span_raw": {
+      "type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2,
+      "description": "[start, end) char offsets into the RAW source text. NOT canonical-normalizer offsets."
+    },
+    "reference_summary": {"type": "string", "minLength": 1},
+    "annotator": {"type": "string", "minLength": 1},
+    "smoke_only": {"type": "boolean"}
+  }
+}

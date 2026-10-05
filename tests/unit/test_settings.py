@@ -17,3 +17,23 @@ def test_api_key_is_never_printed(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "sekret")
     s = Settings(_env_file=None)  # type: ignore[call-arg]
     assert "sekret" not in repr(s) and s.gemini_api_key.get_secret_value() == "sekret"
+
+
+def test_models_are_pinned_to_concrete_names() -> None:
+    s = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert (s.llm_model, s.llm_fallback_model) == (
+        "models/gemini-2.5-flash",
+        "models/gemini-2.5-flash-lite",
+    )
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["models/gemini-flash-latest", "models/gemini-2.5-flash-preview-05-20", "gemini-exp-1206"],
+)
+def test_alias_and_preview_models_are_rejected(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    monkeypatch.setenv("LEGALLENS_LLM_MODEL", name)
+    with pytest.raises(ValueError, match="concrete release"):
+        Settings(_env_file=None)  # type: ignore[call-arg]

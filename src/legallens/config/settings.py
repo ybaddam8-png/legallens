@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -23,11 +23,21 @@ class Settings(BaseSettings):
     )
 
     llm_backend: Literal["gemini", "ollama"]
+    llm_model: str
+    llm_fallback_model: str
     max_calls_per_job: int = Field(gt=0)
     daily_call_budget: int = Field(gt=0)
     max_regenerations: int = Field(ge=0, le=2)
     cache_dir: Path
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
+
+    @field_validator("llm_model", "llm_fallback_model")
+    @classmethod
+    def _pinned(cls, name: str) -> str:
+        """Aliases and preview models change under us and break cache reproducibility."""
+        if name.endswith("-latest") or any(w in name for w in ("preview", "exp")):
+            raise ValueError(f"model must be a concrete release, not an alias or preview: {name}")
+        return name
 
     @classmethod
     def settings_customise_sources(

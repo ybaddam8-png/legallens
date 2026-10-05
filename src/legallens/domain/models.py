@@ -24,6 +24,28 @@ class Span(_Model):
         return self
 
 
+class NormalizedText(_Model):
+    """Canonical text plus offsets[i] = index in the raw source of canonical char i."""
+
+    text: str = Field(repr=False)
+    offsets: tuple[int, ...] = Field(repr=False)
+
+    @model_validator(mode="after")
+    def _aligned(self) -> "NormalizedText":
+        if len(self.offsets) != len(self.text):
+            raise ValueError("offsets must align with text")
+        return self
+
+    def to_raw(self, span: Span) -> Span:
+        """Map a canonical span to the raw span covering the same characters."""
+        if span.end > len(self.text):
+            raise ValueError("span outside text")
+        if span.end == span.start:
+            at = self.offsets[span.start] if span.start < len(self.text) else len(self.text)
+            return Span(start=at, end=at)
+        return Span(start=self.offsets[span.start], end=self.offsets[span.end - 1] + 1)
+
+
 class Label(StrEnum):
     SUPPORTED = "supported"
     UNSUPPORTED = "unsupported"

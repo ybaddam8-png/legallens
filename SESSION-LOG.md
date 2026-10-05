@@ -1,6 +1,20 @@
 # Session log
 Newest first. Every entry names the agent.
 
+## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, CUAD split, normalizer, segmenter, model pin
+- Split manifest: scripts/make_cuad_split.py writes data/splits/cuad_split.json (rng_seed 42, revision read from the
+  downloaded dir name, asserted d9c4ee0*). 510 contracts by title: 405 train / 51 val / 51 test, 3 seed_contracts held
+  out. Strata come from title suffixes (CUAD has no contract-type field); types under 10 contracts pool as "other".
+  Two runs give identical sha256. Test split contents were never printed. Manifest is uncommitted.
+- normalize_text (stages/ingest) is the single normalizer, returns NormalizedText (domain) with an offset map to raw.
+  segment (stages/segment) implements F2 as amended: heading-only fragment joins the next body, short fragments join
+  the previous (first joins the next), >350 split at sentences, no-structure docs get overlapping sentence windows,
+  single sentence >350 hard-split (stride 300, overlap 50). Recorded in ARCHITECTURE.md.
+- Real-data check, first 5 manifest-train contracts: 72, 107, 44, 12, 20 clauses; max clause 350 tokens.
+- Model pin: llm_model models/gemini-2.5-flash, fallback models/gemini-2.5-flash-lite; Settings rejects -latest/preview/exp.
+- Not done: F2 doc (03_Features_Specification.md) is outside the repo, rules taken from the task text. Whitespace tokens
+  undercount wordpieces; TODO has the week-2 check. Nothing committed.
+
 ## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, week-1 skeleton
 - Audit of ARCHITECTURE.md/AGENTS.md vs general best practice (skills engineering-standards and genai-project
   not installed, so not skill-sourced). 5 conflicts, 9 gaps fixed in docs: session-end target, config precedence,

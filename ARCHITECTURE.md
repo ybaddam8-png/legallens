@@ -41,6 +41,7 @@ ui -> api | evaluation -> pipeline -> stages | adapters -> domain -> config | ob
 ## Config
 configs/default.yaml holds defaults; LEGALLENS_* env vars override; .env holds GEMINI_API_KEY and optional overrides.
 Precedence: init args > env > .env > YAML. Model revisions go in configs/models.lock.yaml, created with the first model download.
+Gemini models are pinned to concrete names (`models/gemini-2.5-flash`, fallback `models/gemini-2.5-flash-lite`); `*-latest` aliases and preview models are rejected because they break cache reproducibility.
 
 ## Priorities
 P0 core pipeline (ingest..verify). P1 advise, OCR. Cut-first if behind: advise/OCR, UI/export, extra encoders, conflict mapping.
@@ -53,6 +54,15 @@ P0 core pipeline (ingest..verify). P1 advise, OCR. Cut-first if behind: advise/O
 - adapters/budget.py: BudgetGuard (per-job + daily call ceilings, SQLite); adapters/llm_cache.py: LLMCache + CachedLLM,
   key sha256 of canonical JSON {prompt, model, params}; no inner client = replay-only
 - stages/verify/: verifier, regeneration loop, thresholds from config
+
+## Normalizer and segmenter (F2)
+- `stages/ingest/normalize.py: normalize_text(raw) -> NormalizedText` is the only normalizer; PDF, DOCX, TXT and OCR all pass through it. `offsets[i]` is the raw index of canonical char i; `to_raw(span)` maps back.
+- `stages/segment/segment.py: segment(canonical) -> tuple[Clause, ...]`, spans in canonical offsets. Boundaries: blank lines, and line-start numbering (`1.`, `1.1`, `(a)`, Article/Section N) or all-caps heading lines that follow sentence-final punctuation or a heading. Single newlines are whitespace (CUAD is hard-wrapped).
+- Fragments under 15 tokens merge into the previous segment (the first one joins the next). Deviation from F2: a heading-only fragment merges into the following body, so a heading is never glued to the clause above. Segments over 350 tokens split at sentence boundaries; a document with no structure gets overlapping sentence windows.
+- Addition to F2.4: a single sentence over 350 tokens is hard-split into token windows (stride 300, overlap 50) so the 350 limit always holds. Tokens are whitespace tokens and undercount wordpieces (see TODO.md).
+
+## CUAD split
+data/splits/cuad_split.json is the only split: 80/10/10 by contract (id = CUAD title), `rng_seed` recorded, strata from title suffixes (not CUAD's official types), 3 `seed_contracts` held out. HF's "test" file is not our test split; always use the manifest. Regenerate with `python scripts/make_cuad_split.py`.
 
 ## Data flow
 upload -> ingest (+OCR if no text layer) -> normalized text + char map -> segment -> classify

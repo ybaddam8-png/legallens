@@ -1,6 +1,20 @@
 # Session log
 Newest first. Every entry names the agent.
 
+## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, CUAD clause data + TF-IDF baseline
+- prep: stages/classify/prep_cuad.py (pure labeling, category parser, shared `downsample_zero`) and scripts/prep_cuad.py
+  (read CUAD for train+val titles only, normalize, segment, label). Layer rules forced the split: stages cannot import
+  each other. 41 categories found. data/processed/{train,val}.jsonl: train 35,520 clauses (405 contracts), val 3,425
+  (51). No test file built or read. Two runs give identical sha256; cuad_split.json hash unchanged (617226de...).
+- Answer spans: 11,790 labeled >= 1 clause, 103 none (0.9%, under the 10% flag). Worst: Source Code Escrow 7.1% of 56,
+  Unlimited/All-You-Can-Eat-License 6.9% of 29, Revenue/Profit Sharing 3.5%, Change Of Control 2.5%, Insurance 2.2%.
+- Wordpieces (legal-bert tokenizer only, revision pinned in configs/models.lock.yaml, first network use): train p50 77,
+  p90 294, p99 469, max 5075; 5.81% > 384, 0.43% > 512. Rule fired: classifier training uses max_len=512.
+- Baseline (TF-IDF + per-class LR, train downsampled 35,520 -> 21,568): val macro-F1 0.579 (40 classes with a val
+  positive), 0.672 (33 tuned classes), micro 0.689; results/baseline_val.csv. Thresholds tuned and scored on val, so
+  optimistic. 8 classes have < 5 val positives (fixed 0.5); No-Solicit Of Customers has none.
+- Added random_seed (42) to config; data/processed/ gitignored. Nothing committed.
+
 ## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, CUAD split, normalizer, segmenter, model pin
 - Split manifest: scripts/make_cuad_split.py writes data/splits/cuad_split.json (rng_seed 42, revision read from the
   downloaded dir name, asserted d9c4ee0*). 510 contracts by title: 405 train / 51 val / 51 test, 3 seed_contracts held

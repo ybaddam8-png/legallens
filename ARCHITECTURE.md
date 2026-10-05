@@ -28,7 +28,7 @@ src/legallens/
 configs/       default.yaml, models.lock.yaml, prompts/*.txt
 data/          cuad/ (ignored), regs/, gold/ (schema/, seed/ smoke-only), splits/ (committed)
 tests/         unit/ integration/ fixtures/
-scripts/       check_file_lengths.py, no_secrets.sh
+scripts/       check_file_lengths.py, no_secrets.sh, make_cuad_split.py, prep_cuad.py, wordpiece_check.py, baseline_tfidf.py
 ```
 
 ## Layer rules (enforced by import-linter)
@@ -63,6 +63,12 @@ P0 core pipeline (ingest..verify). P1 advise, OCR. Cut-first if behind: advise/O
 
 ## CUAD split
 data/splits/cuad_split.json is the only split: 80/10/10 by contract (id = CUAD title), `rng_seed` recorded, strata from title suffixes (not CUAD's official types), 3 `seed_contracts` held out. HF's "test" file is not our test split; always use the manifest. Regenerate with `python scripts/make_cuad_split.py`.
+
+## Classifier data (CUAD)
+- `scripts/prep_cuad.py` writes data/processed/{train,val}.jsonl (gitignored; contract id, clause id, canonical span, 41-d label vector; no text, no test file). A clause carries a category when an answer span overlaps its raw span by >= 50% of the answer's length; labeling is pure code in `stages/classify/prep_cuad.py`, the script wires normalize and segment (stages never import each other).
+- `downsample_zero` (stages/classify/prep_cuad.py) is the single 3:1 all-zero downsample, train only, seeded by `random_seed`; classifier training reuses it with the same seed. Val stays natural.
+- Wordpieces (legal-bert tokenizer, revision pinned in configs/models.lock.yaml): 5.81% of train clauses exceed 384 and 0.43% exceed 512, so classifier training uses max_len=512.
+- Baseline: scripts/baseline_tfidf.py (TF-IDF + per-class logistic regression, thresholds tuned on val for classes with >= 5 val positives), results/baseline_val.csv.
 
 ## Data flow
 upload -> ingest (+OCR if no text layer) -> normalized text + char map -> segment -> classify

@@ -15,6 +15,8 @@ import pyarrow as pa
 import pyarrow.compute as pc
 from sklearn.model_selection import train_test_split
 
+from legallens.stages.classify.prep_cuad import Answers, category_of
+
 ROOT = Path(__file__).resolve().parents[1]
 CUAD_GLOB = str(ROOT / "data/cuad/hf/theatticusproject___cuad-qa/default/0.0.0/*/")
 SEED_CLAIMS = ROOT / "data/gold/seed/claims.jsonl"
@@ -54,6 +56,27 @@ def read_contract(title: str) -> str:
         if hit.num_rows:
             return str(hit.column("context")[0].as_py())
     raise KeyError("contract not found")
+
+
+def read_contracts(titles: set[str]) -> dict[str, tuple[str, Answers]]:
+    """title -> (raw context, answers). Only rows of `titles` are read; others are never loaded.
+
+    Every category seen for a contract is a key (possibly with no spans); identical spans are
+    deduplicated; a contract split across arrow files is merged.
+    """
+    out: dict[str, tuple[str, Answers]] = {}
+    for table in _tables():
+        rows = [i for i, t in enumerate(table.column("title").to_pylist()) if t in titles]
+        picked = table.select(["title", "question", "answers"]).take(rows).to_pylist()
+        for i, row in zip(rows, picked, strict=True):
+            if row["title"] not in out:
+                out[row["title"]] = (str(table.column("context")[i].as_py()), {})
+            spans = out[row["title"]][1].setdefault(category_of(row["question"]), [])
+            ans = row["answers"]
+            for start, text in zip(ans["answer_start"], ans["text"], strict=True):
+                if (start, len(text)) not in spans:
+                    spans.append((start, len(text)))
+    return out
 
 
 def stratum_of(title: str) -> str:

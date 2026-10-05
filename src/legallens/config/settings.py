@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     daily_call_budget: int = Field(gt=0)
     max_regenerations: int = Field(ge=0, le=2)
     cache_dir: Path
+    random_seed: int
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
 
     @field_validator("llm_model", "llm_fallback_model")

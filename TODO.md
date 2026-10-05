@@ -24,7 +24,9 @@
 - [ ] Kaggle fine-tune notebook: legal-bert, then deberta-v3
 
 - [ ] Known limitation: page legends repeat inside some contracts (about 1.8% of clauses on a 58-contract train sample, a lower bound). normalize_text does not strip them yet; cite in error analysis
-- [ ] Look at the longest train clauses by wordpieces (max 5075 for <= 350 whitespace tokens) to see what inflates them
+- [x] Longest train clauses by wordpieces: inflated by runs of one character (hyphen rules, 84-114 dashes: 70-84% of chars), one wordpiece per dash
+- [ ] Decide a collapse rule in normalize_text for long single-character runs (e.g. 4+ of - _ = . * to 3); 664 of 35,520 train clauses (1.9%) hold a run of 20+. Offset map already handles shrinking
+- [ ] Run train_classifier.py on Kaggle (legal-bert first, then deberta-v3 with --no-fp16 if unstable), upload data/kaggle/ as a private dataset, then scripts/eval_val_probs.py on val_probs.npy. The fp16/GPU path was not exercised locally (CPU smoke on a tiny model only)
 - [ ] Transformer fine-tune prep: reuse downsample_zero with settings.random_seed, max_len=512
 - [ ] 8 of 41 classes have < 5 val positives (No-Solicit Of Customers has 0): report them as untuned, consider a contract-level CV for rare classes
 

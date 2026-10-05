@@ -1,6 +1,21 @@
 # Session log
 Newest first. Every entry names the agent.
 
+## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, Kaggle fine-tuning kit
+- scripts/export_kaggle_data.py -> data/kaggle/ (gitignored): train 21,568 rows (shared downsample_zero, config seed),
+  val 3,425 natural, categories.json, MANIFEST.txt with sha256; two runs identical. Test split never read or exported.
+- scripts/train_classifier.py: self-contained (199 lines, no legallens imports); BCE with pos_weight clipped at 50,
+  fp16 + --no-fp16, best epoch by val micro-F1@0.5 (progress signal only), writes val_probs.npy and run.json (Hub
+  revision sha, versions, manifest hashes). Smoke-run on CPU with a tiny random BERT: ran end to end. fp16/GPU path
+  not exercised locally.
+- scripts/eval_val_probs.py: tunes thresholds with the existing rule and writes results/<name>_val.csv in the baseline
+  format. val_report/write_report moved into stages/classify/thresholds.py and the baseline now uses them; baseline
+  CSV hash unchanged.
+- Wordpiece anomaly: the top 3 train clauses (5,075 / 3,615 / 3,136 wordpieces) are 70-84% dash characters in runs of
+  84-114 (rules/table borders), 24%/24%/9% letters. 664 of 35,520 train clauses hold a 20+ single-character run.
+  normalize_text and segmenter untouched; TODO has a collapse-rule decision.
+- Tests: export counts/no test contracts, eval on synthetic probs, trainer args and pos_weight clipping. Nothing committed.
+
 ## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, CUAD clause data + TF-IDF baseline
 - prep: stages/classify/prep_cuad.py (pure labeling, category parser, shared `downsample_zero`) and scripts/prep_cuad.py
   (read CUAD for train+val titles only, normalize, segment, label). Layer rules forced the split: stages cannot import

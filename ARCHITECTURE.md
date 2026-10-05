@@ -28,7 +28,7 @@ src/legallens/
 configs/       default.yaml, models.lock.yaml, prompts/*.txt
 data/          cuad/ (ignored), regs/, gold/ (schema/, seed/ smoke-only), splits/ (committed)
 tests/         unit/ integration/ fixtures/
-scripts/       check_file_lengths.py, no_secrets.sh, make_cuad_split.py, prep_cuad.py, wordpiece_check.py, baseline_tfidf.py
+scripts/       check_file_lengths.py, no_secrets.sh, make_cuad_split.py, prep_cuad.py, wordpiece_check.py, baseline_tfidf.py, export_kaggle_data.py, train_classifier.py, eval_val_probs.py
 ```
 
 ## Layer rules (enforced by import-linter)
@@ -68,6 +68,7 @@ data/splits/cuad_split.json is the only split: 80/10/10 by contract (id = CUAD t
 - `scripts/prep_cuad.py` writes data/processed/{train,val}.jsonl (gitignored; contract id, clause id, canonical span, 41-d label vector; no text, no test file). A clause carries a category when an answer span overlaps its raw span by >= 50% of the answer's length; labeling is pure code in `stages/classify/prep_cuad.py`, the script wires normalize and segment (stages never import each other).
 - `downsample_zero` (stages/classify/prep_cuad.py) is the single 3:1 all-zero downsample, train only, seeded by `random_seed`; classifier training reuses it with the same seed. Val stays natural.
 - Wordpieces (legal-bert tokenizer, revision pinned in configs/models.lock.yaml): 5.81% of train clauses exceed 384 and 0.43% exceed 512, so classifier training uses max_len=512.
+- Kaggle fine-tuning: `scripts/export_kaggle_data.py` writes data/kaggle/ (gitignored: train downsampled 3:1, val natural, MANIFEST.txt with sha256) and `scripts/train_classifier.py` (self-contained, no legallens imports) trains and writes only val probabilities plus run.json. Thresholds and metrics are computed locally by `scripts/eval_val_probs.py`; the test split is untouched until the final report.
 - Baseline: scripts/baseline_tfidf.py (TF-IDF + per-class logistic regression, thresholds tuned on val for classes with >= 5 val positives), results/baseline_val.csv.
 
 ## Data flow

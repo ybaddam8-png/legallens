@@ -11,14 +11,17 @@ HAS_CUAD = (ROOT / "data" / "cuad").is_dir()
 
 
 @functools.cache
-def split_script() -> ModuleType:
-    spec = importlib.util.spec_from_file_location(
-        "make_cuad_split", ROOT / "scripts" / "make_cuad_split.py"
-    )
+def load_script(name: str) -> ModuleType:
+    """Import scripts/<name>.py by path (scripts is not a package)."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def split_script() -> ModuleType:
+    return load_script("make_cuad_split")
 
 
 def load_manifest() -> dict[str, Any]:

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legallens"
+version = "0.0.0"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C90", "PLR0913", "PLR0915"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-statements = 40
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.importlinter]
+root_package = "legallens"
+
+[[tool.importlinter.contracts]]
+name = "Layers"
+type = "layers"
+layers = [
+  "legallens.ui",
+  "legallens.api | legallens.evaluation",
+  "legallens.pipeline",
+  "legallens.stages | legallens.adapters",
+  "legallens.domain",
+  "legallens.config | legallens.obs",
+]
+
+[[tool.importlinter.contracts]]
+name = "Stages independent"
+type = "independence"
+modules = [
+  "legallens.stages.ingest", "legallens.stages.segment", "legallens.stages.classify",
+  "legallens.stages.summarize", "legallens.stages.claims", "legallens.stages.retrieve",
+  "legallens.stages.mapping", "legallens.stages.verify", "legallens.stages.advise",
+]
+
+[[tool.importlinter.contracts]]
+name = "UI talks HTTP only"
+type = "forbidden"
+source_modules = ["legallens.ui"]
+forbidden_modules = ["legallens.stages", "legallens.adapters", "legallens.pipeline"]

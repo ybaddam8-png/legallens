@@ -1,0 +1,10 @@
+.venv/
+.env
+data/cuad/
+results/
+cache/
+models/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/

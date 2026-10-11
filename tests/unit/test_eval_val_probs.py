@@ -41,6 +41,34 @@ def test_synthetic_probs_write_the_baseline_format(
     assert rows[-1]["category"] == "__micro__" and float(rows[-1]["f1"]) == 1.0
 
 
+def test_all_epochs_prints_a_numerically_ordered_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root, y = _setup(tmp_path, monkeypatch)
+    perfect = np.where(y == 1, 0.9, 0.1).astype(np.float32)
+    for n, probs in ((1, perfect), (2, 1 - perfect), (10, perfect)):
+        np.save(root / f"val_probs_epoch{n}.npy", probs)
+    module = load_script("eval_val_probs")
+    assert module.main([str(root / "val_probs.npy"), "--name", "synth", "--all-epochs"]) == 0
+    out = capsys.readouterr().out
+    assert "learning-curve figure only" in out and "pre-registered best-by-progress" in out
+    lines = [line for line in out.splitlines() if line.startswith("epoch ")]
+    assert [line.split(":")[0] for line in lines] == ["epoch 1", "epoch 2", "epoch 10"]
+    assert "macro-F1 1.000, micro-F1 1.000" in lines[0] and "micro-F1 1.000" not in lines[1]
+    assert [f.name for f in (root / "results").iterdir()] == ["synth_val.csv"]
+
+
+def test_all_epochs_off_by_default_and_shape_mismatch_stops(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root, _ = _setup(tmp_path, monkeypatch)
+    np.save(root / "val_probs_epoch1.npy", np.zeros((3, 41), dtype=np.float32))
+    module = load_script("eval_val_probs")
+    assert module.main([str(root / "val_probs.npy"), "--name", "synth"]) == 0
+    assert "learning-curve" not in capsys.readouterr().out
+    assert module.main([str(root / "val_probs.npy"), "--name", "synth", "--all-epochs"]) == 1
+
+
 def test_wrong_shape_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root, _ = _setup(tmp_path, monkeypatch)
     np.save(root / "bad.npy", np.zeros((3, 41), dtype=np.float32))

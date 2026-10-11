@@ -1,14 +1,18 @@
 """Fine-tune a multi-label clause classifier (41 CUAD categories). Self-contained: runs on Kaggle.
 
-Reads <data-dir>/{train,val}.jsonl and MANIFEST.txt (from scripts/export_kaggle_data.py). Writes
-val_probs.npy (best epoch, rows aligned to val.jsonl) and run.json. Thresholds and metrics are
-computed locally (scripts/eval_val_probs.py); this script never tunes thresholds or sees test.
+Reads <data-dir>/{train,val,categories}.* (from scripts/export_kaggle_data.py) and hashes them
+directly. Writes val_probs_epoch{n}.npy as each epoch finishes, val_probs.npy (best epoch by the
+val micro-F1@0.5 progress signal, rows aligned to val.jsonl) right after training, then run.json.
+Thresholds and metrics are computed locally (scripts/eval_val_probs.py); this script never tunes
+thresholds or sees test.
 """
 
 import argparse
+import hashlib
 import json
 import random
 import sys
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +21,7 @@ import numpy as np
 MAX_POS_WEIGHT = 50.0  # see pos_weights
 WARMUP_RATIO = 0.1
 THRESHOLD = 0.5  # progress signal only, never a reported number
+DATA_FILES = ("train.jsonl", "val.jsonl", "categories.json")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -60,12 +65,18 @@ def read_rows(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def manifest_hashes(data_dir: Path) -> dict[str, str]:
-    hashes = {}
-    for line in (data_dir / "MANIFEST.txt").read_text().splitlines():
-        name, _rows, digest = line.split()
-        hashes[name] = digest.removeprefix("sha256=")
-    return hashes
+def data_hashes(data_dir: Path) -> dict[str, str]:
+    return {n: hashlib.sha256((data_dir / n).read_bytes()).hexdigest() for n in DATA_FILES}
+
+
+def resolve_revision(model: str) -> str:
+    from huggingface_hub import HfApi
+
+    return str(HfApi().model_info(model).sha)
+
+
+def write_run(out_dir: Path, run: dict[str, Any]) -> None:
+    (out_dir / "run.json").write_text(json.dumps(run, indent=1, default=str) + "\n")
 
 
 def encode(tokenizer: Any, rows: list[dict[str, Any]], max_len: int) -> list[dict[str, list[int]]]:
@@ -125,6 +136,9 @@ def build_state(args: argparse.Namespace, revision: str) -> dict[str, Any]:
         get_linear_schedule_with_warmup,
     )
 
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
     train, val = read_rows(args.data_dir / "train.jsonl"), read_rows(args.data_dir / "val.jsonl")
     tokenizer = AutoTokenizer.from_pretrained(args.model, revision=revision)
     train_y = np.array([r["labels"] for r in train], dtype=np.float32)
@@ -151,14 +165,15 @@ def build_state(args: argparse.Namespace, revision: str) -> dict[str, Any]:
     }
 
 
-def fit(state: dict[str, Any]) -> tuple[np.ndarray, int, list[float]]:
+def fit(state: dict[str, Any]) -> tuple[np.ndarray, int, list[dict[str, float]]]:
     args = state["args"]
     best_probs, best_epoch, best_score, history = np.zeros(0), 0, -1.0, []
     for epoch in range(1, args.epochs + 1):
         loss = train_epoch(state, epoch)
         probs = predict(state["model"], state["val_x"], state["tokenizer"], args.batch * 4)
+        np.save(args.out_dir / f"val_probs_epoch{epoch}.npy", probs)
         score = micro_f1(state["val_y"], probs)
-        history.append(score)
+        history.append({"epoch": epoch, "train_loss": loss, "val_micro_f1_at_0.5": score})
         print(f"epoch {epoch}: train loss {loss:.4f}, val micro-F1@0.5 {score:.4f} (progress only)")
         if score > best_score:
             best_probs, best_epoch, best_score = probs, epoch, score
@@ -168,17 +183,11 @@ def fit(state: dict[str, Any]) -> tuple[np.ndarray, int, list[float]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    import torch
-    import transformers
-    from huggingface_hub import HfApi
-
     args = parse_args(argv)
-    random.seed(args.seed)
-    np.random.seed(args.seed)
-    torch.manual_seed(args.seed)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    revision = HfApi().model_info(args.model).sha
-    state = build_state(args, str(revision))
+    hashes = data_hashes(args.data_dir)
+    revision = resolve_revision(args.model)
+    state = build_state(args, revision)
     probs, best_epoch, history = fit(state)
     np.save(args.out_dir / "val_probs.npy", probs)
     run = {
@@ -187,11 +196,12 @@ def main(argv: list[str] | None = None) -> int:
             "max_pos_weight": MAX_POS_WEIGHT, "warmup_ratio": WARMUP_RATIO,
         },
         "seed": args.seed, "epochs": args.epochs, "best_epoch": best_epoch,
-        "val_micro_f1_at_0.5_per_epoch": history,
-        "torch": torch.__version__, "transformers": transformers.__version__,
-        "data_manifest_sha256": manifest_hashes(args.data_dir),
+        "best_epoch_rule": "max val micro-F1@0.5 (progress signal), first epoch on ties",
+        "history": history, "reconstructed": False,
+        "torch": version("torch"), "transformers": version("transformers"),
+        "data_sha256": hashes,
     }
-    (args.out_dir / "run.json").write_text(json.dumps(run, indent=1, default=str) + "\n")
+    write_run(args.out_dir, run)
     return 0
 
 

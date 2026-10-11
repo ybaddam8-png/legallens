@@ -1,6 +1,21 @@
 # Session log
 Newest first. Every entry names the agent.
 
+## 2026-10-11 — Claude Code (Sonnet 5.5) + Yashwanth, harden train_classifier.py
+- Trainer: val_probs_epoch{n}.npy saved right after each epoch's predict; val_probs.npy saved right after fit, before
+  run.json is built. Data hashes come from train.jsonl, val.jsonl, categories.json directly (hashed first, so a missing
+  file fails before training); MANIFEST.txt is no longer read or mentioned. run.json: history (epoch, train_loss,
+  val micro-F1@0.5), best_epoch + rule, resolved Hub sha as `revision`, data_sha256 (replaces data_manifest_sha256),
+  `reconstructed: false`. New seams: resolve_revision, write_run. Seeds moved into build_state, same order as before
+  (random, numpy, torch, then tokenizer/model; shuffle rng per epoch), so seed-42 runs stay comparable. 209 lines.
+- eval_val_probs.py --all-epochs: one line per epoch (macro-F1 headline, micro-F1), sorted numerically, with a note that
+  it is for the learning-curve figure only; the reported epoch stays the best-by-progress-signal val_probs.npy.
+  After a crash before run.json the evaluator still needs --name.
+- Tests: 11 trainer (no MANIFEST, run.json fields, epoch files, failure while building/writing run.json keeps
+  val_probs.npy, seed call order) and 5 evaluator, no network/GPU. CPU smoke through real main()/build_state() (tiny random
+  BERT, 64+64 synthetic rows, 2 epochs, revision stubbed): all four outputs written, eval --all-epochs read them.
+  Not exercised: Hub lookup, fp16/GPU path. Smoke data deleted. Nothing committed.
+
 ## 2026-10-05 — Claude Code (Sonnet 5.5) + Yashwanth, Kaggle fine-tuning kit
 - scripts/export_kaggle_data.py -> data/kaggle/ (gitignored): train 21,568 rows (shared downsample_zero, config seed),
   val 3,425 natural, categories.json, MANIFEST.txt with sha256; two runs identical. Test split never read or exported.

@@ -1,6 +1,14 @@
 # Session log
 Newest first. Every entry names the agent.
 
+## 2026-10-31 — Claude Code (Sonnet 5.5) + Yashwanth, fp16 checkpoint dtype fix
+- Bug: on Kaggle, transformers 5.x keeps the checkpoint dtype, so microsoft/deberta-v3-base loaded in fp16 and
+  GradScaler raised "Attempting to unscale FP16 gradients" at the first step. legal-bert has an fp32 checkpoint.
+- Fix: build_state casts `model = model.float()` right after from_pretrained, before `.to(device)` and the optimizer.
+  Seed order unchanged; no dtype kwarg (name differs across versions).
+- Test: fake from_pretrained returning a half-precision Linear; model and optimizer params are all float32.
+- `make check` green (77 tests), `ruff check scripts` clean, script 212 lines. Not committed.
+
 ## 2026-10-11 — Claude Code (Sonnet 5.5) + Yashwanth, harden train_classifier.py
 - Trainer: val_probs_epoch{n}.npy saved right after each epoch's predict; val_probs.npy saved right after fit, before
   run.json is built. Data hashes come from train.jsonl, val.jsonl, categories.json directly (hashed first, so a missing

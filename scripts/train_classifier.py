@@ -146,6 +146,9 @@ def build_state(args: argparse.Namespace, revision: str) -> dict[str, Any]:
         args.model, revision=revision, num_labels=train_y.shape[1],
         problem_type="multi_label_classification",
     )
+    # transformers 5.x keeps the checkpoint dtype (deberta-v3-base is fp16);
+    # GradScaler refuses fp16 params, so cast before the optimizer is built
+    model = model.float()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
     steps = -(-len(train) // (args.batch * args.grad_accum)) * args.epochs

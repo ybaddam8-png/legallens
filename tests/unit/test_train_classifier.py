@@ -162,6 +162,35 @@ def test_seeds_run_before_model_init_and_the_shuffle_generator(
                      "batches"]
 
 
+def test_fp16_checkpoint_is_cast_to_float32_before_the_optimizer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+
+    class Tokenizer:
+        @classmethod
+        def from_pretrained(cls, *a: object, **k: object) -> "Tokenizer":
+            return cls()
+
+        def __call__(self, texts: list[str], **k: object) -> dict[str, list[list[int]]]:
+            return {"input_ids": [[1, 2] for _ in texts]}
+
+    class Model:
+        @classmethod
+        def from_pretrained(cls, *a: object, **k: object) -> Any:
+            return torch.nn.Linear(2, 2).half()
+
+    monkeypatch.setattr(transformers, "AutoTokenizer", Tokenizer)
+    monkeypatch.setattr(transformers, "AutoModelForSequenceClassification", Model)
+    args = train.parse_args(["--model", "m", "--data-dir", str(_data_dir(tmp_path)),
+                             "--out-dir", str(tmp_path / "o"), "--no-fp16"])
+    state = train.build_state(args, "rev")
+    assert {p.dtype for p in state["model"].parameters()} == {torch.float32}
+    optimizer_params = [p for g in state["optimizer"].param_groups for p in g["params"]]
+    assert optimizer_params and {p.dtype for p in optimizer_params} == {torch.float32}
+
+
 def test_script_stays_self_contained_and_short() -> None:
     source = Path(train.__file__).read_text()
     assert "import legallens" not in source and "from legallens" not in source

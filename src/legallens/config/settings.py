@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     daily_call_budget: int = Field(gt=0)
     max_regenerations: int = Field(ge=0, le=2)
     cache_dir: Path
+    regs_dir: Path
+    regs_chunks_path: Path
+    regs_max_tokens: int = Field(gt=0)
     random_seed: int
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
 

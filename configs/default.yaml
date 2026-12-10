@@ -5,4 +5,7 @@ max_calls_per_job: 150
 daily_call_budget: 500
 max_regenerations: 2
 cache_dir: cache
+regs_dir: data/regs
+regs_chunks_path: data/regs/chunks.jsonl
+regs_max_tokens: 250
 random_seed: 42

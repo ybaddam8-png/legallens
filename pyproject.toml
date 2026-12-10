@@ -51,9 +51,10 @@ layers = [
 name = "Stages independent"
 type = "independence"
 modules = [
-  "legallens.stages.ingest", "legallens.stages.segment", "legallens.stages.classify",
-  "legallens.stages.summarize", "legallens.stages.claims", "legallens.stages.retrieve",
-  "legallens.stages.mapping", "legallens.stages.verify", "legallens.stages.advise",
+  "legallens.stages.corpus", "legallens.stages.ingest", "legallens.stages.segment",
+  "legallens.stages.classify", "legallens.stages.summarize", "legallens.stages.claims",
+  "legallens.stages.retrieve", "legallens.stages.mapping", "legallens.stages.verify",
+  "legallens.stages.advise",
 ]
 
 [[tool.importlinter.contracts]]

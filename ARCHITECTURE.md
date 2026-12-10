@@ -84,7 +84,7 @@ Evidence: summaries use the clause; mapping and advice use clause + requirement.
 4. Ports for LLM, NLI, embedder, OCR.
 5. One analyze_contract() for API and eval.
 6. Gold claims split dev/test before threshold tuning; gold spans use *_span_raw (raw text offsets) until the normalizer exists.
-7. Reg chunk schema: act, section, in_force_from.
+7. Reg chunk schema: act, section, heading, date, in_force_from; retrieval gold labels are assigned per section and inherited by every chunk of that section (chunks exist only to bound length).
 
 ## Deferred
 DPDP/GDPR corpus, cross-reference resolution, auth, Docker/hosting, CI server, OCR tuning.

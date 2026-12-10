@@ -8,4 +8,11 @@ cache_dir: cache
 regs_dir: data/regs
 regs_chunks_path: data/regs/chunks.jsonl
 regs_max_tokens: 250
+regs_index_dir: cache/regs
+retrieval_bm25_k: 50
+retrieval_dense_k: 50
+retrieval_rrf_k: 60
+retrieval_rerank_k: 20
+retrieval_final_k: 5
+retrieval_embed_batch_size: 32
 random_seed: 42

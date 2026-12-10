@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Protocol
 
 from legallens.domain.models import LLMRequest, LLMResponse
+from legallens.domain.regs import RegChunk
 
 
 class LLMClient(Protocol):
@@ -17,6 +18,20 @@ class NLIModel(Protocol):
 
 class Embedder(Protocol):
     def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+
+
+class QueryEmbedder(Embedder, Protocol):
+    """Embedder that can apply the model's query-only instruction prefix."""
+
+    def embed_query(self, text: str) -> list[float]: ...
+
+
+class LexicalIndex(Protocol):
+    def add(self, chunks: Sequence[RegChunk]) -> None: ...
+
+    def search(self, query: str, k: int) -> list[tuple[str, float]]:
+        """(chunk_id, score) pairs, best first, at most k."""
+        ...
 
 
 class Reranker(Protocol):

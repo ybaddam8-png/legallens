@@ -32,6 +32,13 @@ class Settings(BaseSettings):
     regs_dir: Path
     regs_chunks_path: Path
     regs_max_tokens: int = Field(gt=0)
+    regs_index_dir: Path
+    retrieval_bm25_k: int = Field(gt=0)
+    retrieval_dense_k: int = Field(gt=0)
+    retrieval_rrf_k: int = Field(gt=0)
+    retrieval_rerank_k: int = Field(gt=0)
+    retrieval_final_k: int = Field(gt=0)
+    retrieval_embed_batch_size: int = Field(gt=0)
     random_seed: int
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
 

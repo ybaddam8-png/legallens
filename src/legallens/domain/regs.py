@@ -37,3 +37,10 @@ class RegChunk(_Model):
     in_force_from: datetime.date | None = None
     ordinal: int = Field(ge=0)
     text: str = Field(repr=False, min_length=1)
+
+
+class ScoredChunk(_Model):
+    """One ranked retrieval result; the chunk itself is looked up by id."""
+
+    chunk_id: str = Field(min_length=1)
+    score: float

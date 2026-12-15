@@ -22,7 +22,10 @@ def build_llm(settings: Settings, budget: BudgetGuard) -> CachedLLM:
         if not settings.gemini_api_key.get_secret_value():
             raise ValueError("GEMINI_API_KEY is empty")
         inner = GeminiClient.from_key(
-            settings.gemini_api_key, settings.llm_fallback_model, budget.charge
+            settings.gemini_api_key,
+            settings.llm_fallback_model,
+            budget.charge,
+            settings.gemini_min_interval_s,
         )
     else:
         inner = OllamaClient(

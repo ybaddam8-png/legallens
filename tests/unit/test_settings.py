@@ -43,3 +43,16 @@ def test_ollama_latest_tag_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LEGALLENS_OLLAMA_MODEL", "qwen2.5:latest")
     with pytest.raises(ValueError, match="concrete release"):
         Settings(_env_file=None)  # type: ignore[call-arg]
+
+
+def test_gemini_min_interval_defaults_to_five_seconds() -> None:
+    assert Settings(_env_file=None).gemini_min_interval_s == 5.0  # type: ignore[call-arg]
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "inf", "nan"])
+def test_gemini_min_interval_must_be_positive_and_finite(
+    monkeypatch: pytest.MonkeyPatch, value: str
+) -> None:
+    monkeypatch.setenv("LEGALLENS_GEMINI_MIN_INTERVAL_S", value)
+    with pytest.raises(ValueError, match="gemini_min_interval_s"):
+        Settings(_env_file=None)  # type: ignore[call-arg]

@@ -83,3 +83,12 @@ def test_cache_hit_makes_zero_inner_calls(
     assert llm.generate(request).text == "live"
     assert CountingOllama.calls == before
     assert (tmp_path / "llm" / cache_key(request)[:2]).is_dir()
+
+
+def test_gemini_min_interval_reaches_the_pacer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(gemini_client.genai, "Client", FakeGenai)
+    settings = _settings(tmp_path, "gemini").model_copy(update={"gemini_min_interval_s": 7.5})
+    llm = pipeline_llm.build_llm(settings, _budget(tmp_path))
+    assert llm._inner._pacer.min_interval_s == 7.5  # type: ignore[attr-defined]

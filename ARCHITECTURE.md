@@ -88,3 +88,4 @@ Evidence: summaries use the clause; mapping and advice use clause + requirement.
 
 ## Deferred
 DPDP/GDPR corpus, cross-reference resolution, auth, Docker/hosting, CI server, OCR tuning.
+Gemini pacing: `Pacer` in adapters/gemini_client.py enforces `gemini_min_interval_s` (default 5.0) between the starts of consecutive real calls; primary, retry and fallback share one clock, the first call never waits, and cache hits never reach it. Per process, not thread-safe; a second process or concurrent script is not paced against the first. Retries and fallbacks are charged to the BudgetGuard before they are made.

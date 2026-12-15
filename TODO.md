@@ -18,6 +18,9 @@
 - [ ] configs/models.lock.yaml with the first model download
 - [ ] Gate gaps: ruff format check, mypy on tests, coverage floor, token/RPM ceilings
 - [ ] Gold freeze: record sha256 of gold files once thresholds are tuned
+- [x] Regs corpus: IT Act ss. 10A, 43A, 72A and SPDI Rules 3-8 added (extractor layout flags, tests); CORPUS FREEZE sha256 in SESSION-LOG.md
+- [ ] Read the s.44(2) commencement date from G.S.R. 843(E) / the India Code DPDP Act PDF; decide whether the report needs an in_force_until field or only a limitation sentence
+- [ ] Gold labels against the regs corpus must be stamped with the new chunks.jsonl hash, not the superseded ICA-only one
 - [x] Canonical normalizer + F2 segmenter (stages/ingest/normalize.py, stages/segment/segment.py)
 - [x] CUAD prep + TF-IDF baseline (val macro-F1 0.579 over 40 classes with a val positive, micro 0.689; thresholds tuned and scored on the same val, so optimistic)
 - [x] Week 2 CUAD prep (done: 5.81% > 384, max_len=512): tokenizer-count clauses with legal-bert wordpieces; if more than 5% exceed 384, lower the segment limit (whitespace tokens undercount wordpieces)

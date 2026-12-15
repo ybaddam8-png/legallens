@@ -11,7 +11,10 @@
 
 ## Next
 - [ ] Install skills engineering-standards + genai-project, re-run the doc audit (week-1 audit was against general best practice)
-- [ ] LLM backend adapters (llm_gemini, llm_ollama) behind LLMClient; live eval mode
+- [x] LLM backend adapters (gemini_client, ollama_client) behind LLMClient
+- [ ] Live eval mode
+- [ ] Eval report must count cached responses where response.model != request.model, so fallback mixing is visible in the ablation
+- [ ] Known gap: adapter-forced temperature, seed and num_ctx are not in the LLM cache key (request.params), so changing random_seed or ollama_num_ctx does not invalidate cached answers
 - [ ] configs/models.lock.yaml with the first model download
 - [ ] Gate gaps: ruff format check, mypy on tests, coverage floor, token/RPM ceilings
 - [ ] Gold freeze: record sha256 of gold files once thresholds are tuned

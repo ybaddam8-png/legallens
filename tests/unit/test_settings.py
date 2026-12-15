@@ -37,3 +37,9 @@ def test_alias_and_preview_models_are_rejected(
     monkeypatch.setenv("LEGALLENS_LLM_MODEL", name)
     with pytest.raises(ValueError, match="concrete release"):
         Settings(_env_file=None)  # type: ignore[call-arg]
+
+
+def test_ollama_latest_tag_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LEGALLENS_OLLAMA_MODEL", "qwen2.5:latest")
+    with pytest.raises(ValueError, match="concrete release"):
+        Settings(_env_file=None)  # type: ignore[call-arg]

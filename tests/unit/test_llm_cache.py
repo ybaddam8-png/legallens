@@ -6,6 +6,7 @@ from legallens.adapters.budget import BudgetGuard
 from legallens.adapters.llm_cache import CachedLLM, LLMCache, cache_key
 from legallens.domain.errors import BudgetExceededError, CacheMissError
 from legallens.domain.models import LLMRequest, LLMResponse
+from legallens.obs.logging import configure_logging
 
 
 class CountingLLM:
@@ -60,3 +61,23 @@ def test_key_is_stable_and_param_sensitive() -> None:
     assert cache_key(base) == cache_key(same)
     assert cache_key(base) != cache_key(base.model_copy(update={"params": {"a": 1, "b": 3}}))
     assert cache_key(base) != cache_key(base.model_copy(update={"model": "other"}))
+
+
+class FallbackLLM:
+    def generate(self, request: LLMRequest) -> LLMResponse:
+        return LLMResponse(text="secret answer", model="models/gemini-2.5-flash-lite")
+
+
+def test_model_mismatch_logs_both_names_only(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    configure_logging()
+    budget = BudgetGuard(5, 100, tmp_path / "b.sqlite")
+    llm = CachedLLM(LLMCache(tmp_path / "llm"), budget, FallbackLLM())
+    request = LLMRequest(prompt="contract words", model="models/gemini-2.5-flash")
+    llm.generate(request)
+    llm.generate(request)
+    err = capsys.readouterr().err
+    assert err.count('"served": "models/gemini-2.5-flash-lite"') == 2
+    assert '"requested": "models/gemini-2.5-flash"' in err
+    assert "secret answer" not in err and "contract words" not in err

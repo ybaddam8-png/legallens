@@ -59,6 +59,7 @@ class CachedLLM:
         key = cache_key(request)
         if (hit := self._cache.get(key)) is not None:
             log.info("llm_cache", outcome="hit", key=key[:12])
+            _log_model_mismatch(request, hit)
             return hit
         if self._inner is None:
             log.info("llm_cache", outcome="replay_miss", key=key[:12])
@@ -67,4 +68,11 @@ class CachedLLM:
         response = self._inner.generate(request)
         self._cache.put(key, response)
         log.info("llm_cache", outcome="live", key=key[:12])
+        _log_model_mismatch(request, response)
         return response
+
+
+def _log_model_mismatch(request: LLMRequest, response: LLMResponse) -> None:
+    """A fallback answer is cached under the requested model's key; make the mix visible."""
+    if response.model != request.model:
+        log.warning("llm_model_mismatch", requested=request.model, served=response.model)

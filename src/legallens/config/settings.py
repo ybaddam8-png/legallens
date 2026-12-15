@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     llm_backend: Literal["gemini", "ollama"]
     llm_model: str
     llm_fallback_model: str
+    ollama_model: str
+    ollama_base_url: str
+    ollama_num_ctx: int = Field(gt=0)
     max_calls_per_job: int = Field(gt=0)
     daily_call_budget: int = Field(gt=0)
     max_regenerations: int = Field(ge=0, le=2)
@@ -42,11 +45,11 @@ class Settings(BaseSettings):
     random_seed: int
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
 
-    @field_validator("llm_model", "llm_fallback_model")
+    @field_validator("llm_model", "llm_fallback_model", "ollama_model")
     @classmethod
     def _pinned(cls, name: str) -> str:
         """Aliases and preview models change under us and break cache reproducibility."""
-        if name.endswith("-latest") or any(w in name for w in ("preview", "exp")):
+        if name.endswith(("-latest", ":latest")) or any(w in name for w in ("preview", "exp")):
             raise ValueError(f"model must be a concrete release, not an alias or preview: {name}")
         return name
 

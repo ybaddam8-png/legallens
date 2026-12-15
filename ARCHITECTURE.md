@@ -20,8 +20,8 @@ src/legallens/
   obs/         structlog JSON logging, redaction
   domain/      models.py (pydantic schemas), ports.py (Protocols), errors.py
   stages/      ingest segment classify summarize claims retrieve mapping verify advise
-  adapters/    llm_gemini llm_ollama llm_cache budget nli_hf embed_bge rerank_bge ocr_tesseract store_sqlite
-  pipeline/    run.py (analyze_contract), jobs.py
+  adapters/    gemini_client ollama_client llm_cache budget nli_hf embed_bge rerank_bge ocr_tesseract store_sqlite
+  pipeline/    run.py (analyze_contract), jobs.py, llm.py (only place a live LLM client is built)
   api/         main.py routes_v1.py schemas.py
   ui/          app.py
   evaluation/  classify summarize retrieval verify advise run

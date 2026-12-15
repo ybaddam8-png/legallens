@@ -12,3 +12,7 @@ class RegParseError(ValueError):
 
 class RegCorpusError(ValueError):
     """The regulatory corpus is empty, inconsistent or has duplicate keys or chunk ids."""
+
+
+class LLMBackendError(RuntimeError):
+    """An LLM backend call failed. The message names backend, model and status only."""

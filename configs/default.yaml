@@ -20,4 +20,6 @@ retrieval_rrf_k: 60
 retrieval_rerank_k: 20
 retrieval_final_k: 5
 retrieval_embed_batch_size: 32
+retrieval_index_headings: true
+retrieval_eval_final_k: 10
 random_seed: 42

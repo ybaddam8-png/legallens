@@ -42,5 +42,7 @@
 - [ ] Verifier: after labeling, run scripts/export_split_claims.py --primary NAME, then scripts/tune_verifier.py (writes configs/verifier_thresholds.json once), then `python -m legallens.evaluation.run --suite verify --claims data/gold/claims_eval.jsonl`. Window uses the p95 ratio (p99 was driven by dash-run outliers; changed before any label was scored)
 - [ ] Regeneration loop (not built)
 
+- [ ] Retrieval eval: write data/gold/retrieval_queries.jsonl by hand (list sections with scripts/list_corpus_sections.py, copy its corpus_sha256 into each row), run scripts/validate_gold_retrieval.py, then `python -m legallens.evaluation.run --suite retrieval --gold data/gold/retrieval_queries.jsonl`. Eval not yet run on any query. Indexes for both variants built locally (cache/regs/headings, cache/regs/text_only); rebuild if chunks.jsonl or the heading rule changes
+
 ## Later
 - [ ] Regulatory corpus chunks, hybrid retrieval, verifier, advise, OCR, UI

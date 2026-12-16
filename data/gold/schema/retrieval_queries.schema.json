@@ -1,16 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gold retrieval query: a query and the regulatory chunks that answer it",
+  "title": "Gold retrieval query: a query and the statute sections that answer it",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "query", "relevant_chunk_ids", "annotator"],
+  "required": ["id", "query", "relevant_sections", "corpus_sha256", "annotator"],
   "properties": {
     "id": {"type": "string", "minLength": 1},
     "query": {"type": "string", "minLength": 1},
-    "relevant_chunk_ids": {
-      "type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true,
-      "description": "Ids of regulatory chunks (act, section, in_force_from schema, defined with the corpus)."
+    "relevant_sections": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "description": "Section-level labels (decision 7): every chunk of a labeled section counts as that section.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["act", "section"],
+        "properties": {
+          "act": {"type": "string", "minLength": 1, "description": "Exactly as printed by scripts/list_corpus_sections.py."},
+          "section": {"type": "string", "minLength": 1}
+        }
+      }
     },
+    "corpus_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the bytes of data/regs/chunks.jsonl the labels were written against."},
     "annotator": {"type": "string", "minLength": 1},
     "smoke_only": {"type": "boolean"}
   }

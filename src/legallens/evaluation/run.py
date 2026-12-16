@@ -12,7 +12,12 @@ from jsonschema import Draft202012Validator
 from legallens.adapters.budget import BudgetGuard
 from legallens.adapters.llm_cache import CachedLLM, LLMCache
 from legallens.config.settings import ROOT, Settings, load_settings
-from legallens.domain.errors import CacheMissError, VerifierConfigError
+from legallens.domain.errors import (
+    CacheMissError,
+    GoldRetrievalError,
+    RegCorpusError,
+    VerifierConfigError,
+)
 from legallens.domain.models import LLMRequest
 from legallens.obs.logging import configure_logging
 
@@ -117,11 +122,16 @@ def run_smoke() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="legallens.evaluation.run")
-    parser.add_argument("--suite", required=True, choices=["smoke", "verify"])
+    parser.add_argument("--suite", required=True, choices=["smoke", "verify", "retrieval"])
     parser.add_argument("--replay", action="store_true", help="smoke only; cache only, no network")
     parser.add_argument("--claims", type=Path, help="verify only: gold claims JSONL")
+    parser.add_argument("--gold", type=Path, help="retrieval only: gold queries JSONL")
     args = parser.parse_args(argv)
     configure_logging()
+    if args.suite == "retrieval":
+        if args.gold is None:
+            parser.error("--suite retrieval needs --gold PATH")
+        return run_retrieval_suite(args.gold)
     if args.suite == "verify":
         if args.claims is None:
             parser.error("--suite verify needs --claims PATH")
@@ -129,6 +139,16 @@ def main(argv: list[str] | None = None) -> int:
     if not args.replay:
         parser.error("live mode is not built; pass --replay")
     return run_smoke()
+
+
+def run_retrieval_suite(gold: Path) -> int:
+    from legallens.evaluation.retrieval_eval import run_retrieval
+
+    try:
+        return run_retrieval(gold)
+    except (GoldRetrievalError, RegCorpusError, FileNotFoundError) as exc:
+        print(f"STOP: {exc}")
+        return 1
 
 
 def run_verify_suite(claims: Path) -> int:

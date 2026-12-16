@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     retrieval_rerank_k: int = Field(gt=0)
     retrieval_final_k: int = Field(gt=0)
     retrieval_embed_batch_size: int = Field(gt=0)
+    retrieval_index_headings: bool
+    retrieval_eval_final_k: int = Field(gt=0)
     random_seed: int
     gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
 

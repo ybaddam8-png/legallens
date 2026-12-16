@@ -7,6 +7,7 @@ injected here. Chunk text moves between the corpus and the reranker but is never
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Literal
 
 import faiss
 import numpy as np
@@ -20,6 +21,8 @@ from legallens.stages.retrieve.fuse import reciprocal_rank_fusion
 from legallens.stages.retrieve.hybrid import rank_ids, select_top
 
 log = structlog.get_logger()
+
+Arm = Literal["bm25_only", "dense_only", "hybrid", "hybrid_rerank"]
 
 
 @dataclass(frozen=True)
@@ -86,14 +89,31 @@ class HybridRetriever:
             raise RegCorpusError(f"index returned chunks absent from the corpus: {missing[:3]}")
         return [self._chunks[chunk_id].text for chunk_id in chunk_ids]
 
-    def retrieve(self, query: str) -> tuple[ScoredChunk, ...]:
+    def _fused(self, query: str) -> list[tuple[str, float]]:
         limits, stack = self._limits, self._stack
         lexical = rank_ids(stack.lexical.search(query, limits.bm25_k), limits.bm25_k)
         dense = rank_ids(_dense_hits(stack, query, limits.dense_k), limits.dense_k)
-        fused = reciprocal_rank_fusion([lexical, dense], limits.rrf_k)[: limits.rerank_k]
+        return reciprocal_rank_fusion([lexical, dense], limits.rrf_k)
+
+    def retrieve(self, query: str) -> tuple[ScoredChunk, ...]:
+        limits, stack = self._limits, self._stack
+        fused = self._fused(query)[: limits.rerank_k]
         candidates = [chunk_id for chunk_id, _ in fused]
         scores = stack.reranker.rerank(query, self._passages(candidates))
         reranked = dict(zip(candidates, scores, strict=True))
         ranked = select_top(fused, reranked, limits.final_k)
         log.info("retrieval", candidates=len(candidates), results=len(ranked))
         return tuple(ScoredChunk(chunk_id=chunk_id, score=score) for chunk_id, score in ranked)
+
+    def retrieve_arm(self, arm: Arm, query: str) -> tuple[ScoredChunk, ...]:
+        """One evaluation arm. Without rerank the score is the arm's own (BM25, cosine, RRF)."""
+        limits, stack = self._limits, self._stack
+        if arm == "hybrid_rerank":
+            return self.retrieve(query)
+        if arm == "bm25_only":
+            hits = stack.lexical.search(query, limits.bm25_k)
+        elif arm == "dense_only":
+            hits = _dense_hits(stack, query, limits.dense_k)
+        else:
+            hits = self._fused(query)
+        return tuple(ScoredChunk(chunk_id=c, score=s) for c, s in hits[: limits.final_k])

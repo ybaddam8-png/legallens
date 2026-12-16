@@ -32,3 +32,7 @@ class NLILabelError(ValueError):
 
 class VerifierConfigError(ValueError):
     """Verifier thresholds are missing, invalid, or do not match the pinned model."""
+
+
+class GoldRetrievalError(ValueError):
+    """The retrieval gold file is missing, invalid, or was written for another corpus."""

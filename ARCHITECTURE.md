@@ -53,7 +53,7 @@ P0 core pipeline (ingest..verify). P1 advise, OCR. Cut-first if behind: advise/O
 - pipeline/run.py: the single analyze_contract() used by API and eval
 - adapters/budget.py: BudgetGuard (per-job + daily call ceilings, SQLite); adapters/llm_cache.py: LLMCache + CachedLLM,
   key sha256 of canonical JSON {prompt, model, params}; no inner client = replay-only
-- stages/verify/: verifier, regeneration loop, thresholds from config
+- stages/verify/: windows, verifier (max entailment/contradiction over evidence windows), tuning, metrics; regeneration loop not built yet. Thresholds are NOT in config: only configs/verifier_thresholds.json, written once by scripts/tune_verifier.py from the dev claims file; the verifier refuses to run without it
 
 ## Normalizer and segmenter (F2)
 - `stages/ingest/normalize.py: normalize_text(raw) -> NormalizedText` is the only normalizer; PDF, DOCX, TXT and OCR all pass through it. `offsets[i]` is the raw index of canonical char i; `to_raw(span)` maps back.
@@ -89,3 +89,10 @@ Evidence: summaries use the clause; mapping and advice use clause + requirement.
 ## Deferred
 DPDP/GDPR corpus, cross-reference resolution, auth, Docker/hosting, CI server, OCR tuning.
 Gemini pacing: `Pacer` in adapters/gemini_client.py enforces `gemini_min_interval_s` (default 5.0) between the starts of consecutive real calls; primary, retry and fallback share one clock, the first call never waits, and cache hits never reach it. Per process, not thread-safe; a second process or concurrent script is not paced against the first. Retries and fallbacks are charged to the BudgetGuard before they are made.
+
+## NLI verifier (F8)
+- Model MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli, revision pinned in configs/models.lock.yaml, snapshot in models/ (scripts/download_nli.py). `adapters/nli_hf.py` reads labels from id2label and raises EvidenceTooLongError for a pair over 512 wordpieces; nothing is truncated.
+- Decision (max over evidence windows): e >= t_high supported; else k >= t_contra or e < t_low unsupported; else uncertain (= domain Label.ABSTAIN). When both e >= t_high and k >= t_contra hold, supported wins. Gold `skip` is never a prediction: it is dropped and counted before scoring.
+- Windows: whole sentences packed to `window_words` (configs/verifier_window.json, from the p95 per-text wordpiece/word ratio over regs chunks + CUAD train clauses, `scripts/measure_nli_window.py`), one sentence of overlap unless overlap + next sentence exceeds the budget; a longer sentence is its own window. p95, not p99: p99 (4.33) is driven by dash-run clauses and split normal clauses; decided before any label was scored.
+- Tuning (stages/verify/tuning.py, rule id in the thresholds file): maximise precision of "unsupported" subject to recall >= 0.90 on dev; grid {0.01, 0.02, 0.05..0.95 step 0.05, 0.98, 0.99} for all three thresholds, t_low <= t_high; ties: higher t_high, fewer abstains, higher t_low, higher t_contra. Abstain is not an "unsupported" call (a gold-unsupported abstain is a recall miss). Dev is about 60 clauses and about 300 claims.
+- Gold per split: `scripts/export_split_claims.py --primary NAME` writes data/gold/claims_{dev,eval}.jsonl from the primary annotator only; other annotators count only for `scripts/cohen_kappa.py`. `--suite verify --claims PATH` refuses the dev file (content hash or any shared claim id).

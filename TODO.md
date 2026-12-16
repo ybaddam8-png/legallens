@@ -18,7 +18,7 @@
 - [ ] Old 240 figure still printed in the `note` of data/splits/cuad_split.json and in NOTE of scripts/make_cuad_split.py (a regeneration test compares them, so change both together; the split file hash changes, ids do not)
 - [ ] Eval report must count cached responses where response.model != request.model, so fallback mixing is visible in the ablation
 - [ ] Known gap: adapter-forced temperature, seed and num_ctx are not in the LLM cache key (request.params), so changing random_seed or ollama_num_ctx does not invalidate cached answers
-- [ ] configs/models.lock.yaml with the first model download
+- [x] configs/models.lock.yaml with the first model download (legal-bert tokenizer, bge, NLI)
 - [ ] Gate gaps: ruff format check, mypy on tests, coverage floor, token/RPM ceilings
 - [ ] Gold freeze: record sha256 of gold files once thresholds are tuned
 - [x] Regs corpus: IT Act ss. 10A, 43A, 72A and SPDI Rules 3-8 added (extractor layout flags, tests); CORPUS FREEZE sha256 in SESSION-LOG.md
@@ -38,6 +38,9 @@
 - [ ] Run train_classifier.py on Kaggle (legal-bert first, then deberta-v3 with --no-fp16 if unstable), upload data/kaggle/ as a private dataset, then scripts/eval_val_probs.py on val_probs.npy (add --all-epochs for the learning-curve table; per-epoch files are val_probs_epoch{n}.npy). The fp16/GPU path was not exercised locally (CPU smoke on a tiny model only)
 - [ ] Transformer fine-tune prep: reuse downsample_zero with settings.random_seed, max_len=512
 - [ ] 8 of 41 classes have < 5 val positives (No-Solicit Of Customers has 0): report them as untuned, consider a contract-level CV for rare classes
+
+- [ ] Verifier: after labeling, run scripts/export_split_claims.py --primary NAME, then scripts/tune_verifier.py (writes configs/verifier_thresholds.json once), then `python -m legallens.evaluation.run --suite verify --claims data/gold/claims_eval.jsonl`. Window uses the p95 ratio (p99 was driven by dash-run outliers; changed before any label was scored)
+- [ ] Regeneration loop (not built)
 
 ## Later
 - [ ] Regulatory corpus chunks, hybrid retrieval, verifier, advise, OCR, UI

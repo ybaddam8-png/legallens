@@ -20,3 +20,15 @@ class LLMBackendError(RuntimeError):
 
 class PoolIntegrityError(ValueError):
     """The frozen claim pool, its hash history or a label file is inconsistent. Names no text."""
+
+
+class EvidenceTooLongError(ValueError):
+    """A premise/hypothesis pair exceeds the NLI model's input limit; it is never truncated."""
+
+
+class NLILabelError(ValueError):
+    """The NLI model's id2label lacks entailment, neutral or contradiction."""
+
+
+class VerifierConfigError(ValueError):
+    """Verifier thresholds are missing, invalid, or do not match the pinned model."""

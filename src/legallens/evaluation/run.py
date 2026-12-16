@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 from legallens.adapters.budget import BudgetGuard
 from legallens.adapters.llm_cache import CachedLLM, LLMCache
 from legallens.config.settings import ROOT, Settings, load_settings
-from legallens.domain.errors import CacheMissError
+from legallens.domain.errors import CacheMissError, VerifierConfigError
 from legallens.domain.models import LLMRequest
 from legallens.obs.logging import configure_logging
 
@@ -117,13 +117,28 @@ def run_smoke() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="legallens.evaluation.run")
-    parser.add_argument("--suite", required=True, choices=["smoke"])
-    parser.add_argument("--replay", action="store_true", help="cache only; the only mode built")
+    parser.add_argument("--suite", required=True, choices=["smoke", "verify"])
+    parser.add_argument("--replay", action="store_true", help="smoke only; cache only, no network")
+    parser.add_argument("--claims", type=Path, help="verify only: gold claims JSONL")
     args = parser.parse_args(argv)
+    configure_logging()
+    if args.suite == "verify":
+        if args.claims is None:
+            parser.error("--suite verify needs --claims PATH")
+        return run_verify_suite(args.claims)
     if not args.replay:
         parser.error("live mode is not built; pass --replay")
-    configure_logging()
     return run_smoke()
+
+
+def run_verify_suite(claims: Path) -> int:
+    from legallens.evaluation.verify import run_verify
+
+    try:
+        return run_verify(claims)
+    except VerifierConfigError as exc:
+        print(f"STOP: {exc}")
+        return 1
 
 
 if __name__ == "__main__":

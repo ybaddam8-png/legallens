@@ -5,3 +5,4 @@ models:
   MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
   nlpaueb/legal-bert-base-uncased: 15b570cbf88259610b082a167dacc190124f60f6
   qwen2.5:3b: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b  # Ollama digest from /api/tags, 2026-12-15
+  MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb

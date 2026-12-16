@@ -1,0 +1,25 @@
+{
+ "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+ "sources": {
+  "regs_chunks": 35,
+  "cuad_train_clauses": 35520
+ },
+ "ratio": {
+  "n": 35555,
+  "aggregate": 1.331268302189312,
+  "mean": 1.4091610197180322,
+  "p95": 1.9230769230769231,
+  "p99": 4.328947368421052,
+  "max": 27.952380952380953
+ },
+ "ratio_used": "p95 per text",
+ "reason": "p99 (4.33) is driven by dash-run clauses and split normal clauses; p95 chosen before any label was scored (2026-12-16)",
+ "budget": {
+  "max_pair": 512,
+  "special": 3,
+  "claim_reserve": 96
+ },
+ "window_words": 214,
+ "sentences_over_window": 212
+}

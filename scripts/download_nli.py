@@ -6,7 +6,6 @@ The only network step of the verifier work. Prints file names, sizes and the rev
 import sys
 from pathlib import Path
 
-import yaml
 from huggingface_hub import HfApi, snapshot_download
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,10 +26,9 @@ def pick_weights(files: list[str]) -> str:
 
 def pin(revision: str) -> None:
     text = LOCK.read_text()
-    head = "".join(ln for ln in text.splitlines(keepends=True) if ln.startswith("#"))
-    models = yaml.safe_load(text)["models"]
-    models[NAME] = revision
-    LOCK.write_text(head + yaml.safe_dump({"models": models}, sort_keys=True))
+    if NAME in text:
+        raise SystemExit(f"STOP: {NAME} is already pinned in {LOCK.name}")
+    LOCK.write_text(text.rstrip("\n") + f"\n  {NAME}: {revision}\n")
 
 
 def main() -> int:

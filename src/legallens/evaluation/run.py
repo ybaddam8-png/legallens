@@ -15,7 +15,9 @@ from legallens.config.settings import ROOT, Settings, load_settings
 from legallens.domain.errors import (
     CacheMissError,
     GoldRetrievalError,
+    PoolIntegrityError,
     RegCorpusError,
+    RegenLabelError,
     VerifierConfigError,
 )
 from legallens.domain.models import LLMRequest
@@ -122,16 +124,21 @@ def run_smoke() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="legallens.evaluation.run")
-    parser.add_argument("--suite", required=True, choices=["smoke", "verify", "retrieval"])
+    parser.add_argument("--suite", required=True, choices=["smoke", "verify", "retrieval", "regen"])
     parser.add_argument("--replay", action="store_true", help="smoke only; cache only, no network")
     parser.add_argument("--claims", type=Path, help="verify only: gold claims JSONL")
     parser.add_argument("--gold", type=Path, help="retrieval only: gold queries JSONL")
+    parser.add_argument("--annotator", help="regen only: primary annotator of the label files")
     args = parser.parse_args(argv)
     configure_logging()
     if args.suite == "retrieval":
         if args.gold is None:
             parser.error("--suite retrieval needs --gold PATH")
         return run_retrieval_suite(args.gold)
+    if args.suite == "regen":
+        if not args.replay or not args.annotator:
+            parser.error("--suite regen needs --replay and --annotator NAME")
+        return run_regen_suite(args.annotator)
     if args.suite == "verify":
         if args.claims is None:
             parser.error("--suite verify needs --claims PATH")
@@ -148,6 +155,16 @@ def run_retrieval_suite(gold: Path) -> int:
         return run_retrieval(gold)
     except (GoldRetrievalError, RegCorpusError, FileNotFoundError) as exc:
         print(f"STOP: {exc}")
+        return 1
+
+
+def run_regen_suite(annotator: str) -> int:
+    from legallens.evaluation.regen_run import run_regen
+
+    try:
+        return run_regen(annotator)
+    except (RegenLabelError, VerifierConfigError, PoolIntegrityError, CacheMissError) as exc:
+        print(f"STOP: {type(exc).__name__}: {exc}")
         return 1
 
 

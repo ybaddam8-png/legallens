@@ -12,3 +12,4 @@ __pycache__/
 data/processed/
 data/kaggle/
 data/regs/pdf/
+backups/

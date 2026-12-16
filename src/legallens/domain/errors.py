@@ -36,3 +36,7 @@ class VerifierConfigError(ValueError):
 
 class GoldRetrievalError(ValueError):
     """The retrieval gold file is missing, invalid, or was written for another corpus."""
+
+
+class RegenLabelError(ValueError):
+    """A displayed claim has no human label, or two label files disagree. Names no text."""

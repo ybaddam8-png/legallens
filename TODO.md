@@ -44,5 +44,10 @@
 
 - [ ] Retrieval eval: write data/gold/retrieval_queries.jsonl by hand (list sections with scripts/list_corpus_sections.py, copy its corpus_sha256 into each row), run scripts/validate_gold_retrieval.py, then `python -m legallens.evaluation.run --suite retrieval --gold data/gold/retrieval_queries.jsonl`. Eval not yet run on any query. Indexes for both variants built locally (cache/regs/headings, cache/regs/text_only); rebuild if chunks.jsonl or the heading rule changes
 
+- [ ] PROVENANCE + RUBRIC (2026-12-16): dev labels in data/gold/claims_labels_yashwanth.jsonl were unified under one strict-entailment rubric. First 57 rows (labeled_at <= 13:34:45 UTC) were hand-labeled by yashwanth; 9 of them were then relabeled by Claude at the owner's instruction (8 s->u, 1 u->s). Rows 58-274 (217) were written by Claude, 7 later flipped. File has no per-row provenance field: use labeled_at. Audit trail: backups/adjudication_changelog.md (gitignored); pre-edit snapshot backups/dev_pre_cleanup_274.jsonl. Subsets (ids+labels, backups/): dev_gold_57_ids.jsonl = 57 rows (30 s / 27 u); dev_clean_273_ids.jsonl = 273 non-skip rows (148 s / 125 u); full 274 = 148 s / 125 u / 1 skip. TODO: tune thresholds on dev_clean_273, then re-tune/score on dev_gold_57 and check thresholds are stable across both; report both. Kappa vs a fresh independent human pass is still outstanding (the 0.484 blind check predates this cleanup).
+
+- [ ] F9 ablation not run. Blockers: tune thresholds (configs/verifier_thresholds.json), human labels for the 159 eval round 0 claims, then run_regeneration.py --live, --freeze, label regen_pool, then --suite regen --replay
+- [ ] regen_pool freeze is append-only: if thresholds change after a freeze the old rows must still be produced, else --freeze stops
+
 ## Later
 - [ ] Regulatory corpus chunks, hybrid retrieval, verifier, advise, OCR, UI

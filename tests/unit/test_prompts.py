@@ -16,5 +16,6 @@ def test_committed_prompts_have_their_single_slot() -> None:
     assert load_prompt("decompose_v1").text.count("{summary}") == 1
     assert sorted(p.name for p in PROMPTS_DIR.glob("*.txt")) == [
         "decompose_v1.txt",
+        "regenerate_v1.txt",
         "summarize_v1.txt",
     ]

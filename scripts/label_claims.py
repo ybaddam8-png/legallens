@@ -23,6 +23,7 @@ from legallens.stages.claims.status import make_subset
 GOLD = ROOT / "data" / "gold"
 SUBSET = GOLD / "kappa_subset_ids.json"
 NAME = re.compile(r"^[A-Za-z0-9_-]+$")
+DEFAULT_POOL = "claim_pool"
 
 
 def parser() -> argparse.ArgumentParser:
@@ -31,6 +32,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--split", choices=("dev", "eval", "all"), default="dev")
     p.add_argument("--subset", type=Path, help="JSON with claim_ids, e.g. kappa_subset_ids.json")
     p.add_argument("--make-subset", type=int, metavar="N", help="write the shared kappa subset")
+    p.add_argument("--pool", default=DEFAULT_POOL, metavar="NAME",
+                   help="pool file data/gold/NAME.jsonl (+ NAME.sha256); default claim_pool")
     return p
 
 
@@ -67,8 +70,14 @@ def subset_ids(path: Path, pool: LoadedPool) -> set[str]:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     seed = load_settings().random_seed
+    if not NAME.match(args.pool):
+        print("STOP: --pool NAME takes letters, digits, - and _ only")
+        return 1
     try:
-        pool = load_pool(GOLD / "claim_pool.jsonl", GOLD / "claim_pool.sha256")
+        pool = load_pool(GOLD / f"{args.pool}.jsonl", GOLD / f"{args.pool}.sha256")
+        if args.make_subset and args.pool != DEFAULT_POOL:
+            print("STOP: --make-subset only works on the default claim pool")
+            return 1
         if args.make_subset:
             return write_subset(pool, args.make_subset, seed)
         if not args.annotator or not NAME.match(args.annotator):
@@ -81,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def label(pool: LoadedPool, args: argparse.Namespace, seed: int) -> int:
-    path = GOLD / f"claims_labels_{args.annotator}.jsonl"
+    stem = "claims" if args.pool == DEFAULT_POOL else args.pool
+    path = GOLD / f"{stem}_labels_{args.annotator}.jsonl"
     rows = {r.claim_id: r for r in pool.rows}
     keep = {i for i, r in rows.items() if args.split in ("all", r.split)}
     if args.subset:

@@ -1,0 +1,18 @@
+You rewrite the summary of one clause of a contract for a reader who is not a lawyer. A checker found that some statements in the previous summary are not supported by the clause.
+
+Rules:
+- Use only information stated in the clause. Add nothing from outside the clause.
+- Remove or correct every statement that matches an unsupported claim below.
+- Keep every number, duration, date and party exactly as written in the clause.
+- Write one to three sentences. No bullet points, no headings, no quotation marks around the clause.
+
+CLAUSE:
+{clause}
+
+PREVIOUS SUMMARY:
+{summary}
+
+UNSUPPORTED CLAIMS:
+{claims}
+
+NEW SUMMARY:

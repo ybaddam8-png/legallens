@@ -1,0 +1,1528 @@
+{
+ "default_run": {
+  "dev": 60,
+  "eval": 32
+ },
+ "dev": [
+  {
+   "category": "Affiliate License-Licensor",
+   "clause_id": "c0058",
+   "clause_sha256": "554792c63aef6f8ab82c73e112cb16b0ce56a6cadb4f816552db951120e31936",
+   "contract_id": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+   "rank": 1,
+   "span": [
+    24402,
+    25134
+   ],
+   "words": 117
+  },
+  {
+   "category": "Liquidated Damages",
+   "clause_id": "c0260",
+   "clause_sha256": "03446ae787eb66357b771d09d1d74daf19de81c1340627b194c36a50574efde9",
+   "contract_id": "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+   "rank": 2,
+   "span": [
+    93380,
+    93659
+   ],
+   "words": 45
+  },
+  {
+   "category": "Non-Disparagement",
+   "clause_id": "c0020",
+   "clause_sha256": "a204f873e0aacb715a74f0f5e30a8227e7dedbacf10b900692d14a3a47f169d4",
+   "contract_id": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+   "rank": 3,
+   "span": [
+    21894,
+    23476
+   ],
+   "words": 246
+  },
+  {
+   "category": "Source Code Escrow",
+   "clause_id": "c0049",
+   "clause_sha256": "9799f32be96ec2899c62fafdd71e0976acec48a0262201dd591ded7cf153ec8a",
+   "contract_id": "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+   "rank": 4,
+   "span": [
+    18668,
+    19359
+   ],
+   "words": 106
+  },
+  {
+   "category": "Competitive Restriction Exception",
+   "clause_id": "c0016",
+   "clause_sha256": "e63676af63f95a39c637ed9b1903e96f18a78775a94bf7631ba1253e164b564e",
+   "contract_id": "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+   "rank": 5,
+   "span": [
+    4737,
+    6066
+   ],
+   "words": 200
+  },
+  {
+   "category": "Most Favored Nation",
+   "clause_id": "c0027",
+   "clause_sha256": "282ebbab4421e113a1753cb0b1573bb2a689288521bfa84653a7d453f36f7d12",
+   "contract_id": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+   "rank": 6,
+   "span": [
+    12338,
+    13261
+   ],
+   "words": 143
+  },
+  {
+   "category": "Rofr/Rofo/Rofn",
+   "clause_id": "c0066",
+   "clause_sha256": "c745ecc3a08608c9d10f627b02ee770a35967d2c993c63d0b7cd16d72b9f7f53",
+   "contract_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+   "rank": 7,
+   "span": [
+    22085,
+    22658
+   ],
+   "words": 93
+  },
+  {
+   "category": "Volume Restriction",
+   "clause_id": "c0215",
+   "clause_sha256": "e724ddf2494edb0f86ccda87a5f12bbe50be64d9ceca903bee27658cf42cc472",
+   "contract_id": "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+   "rank": 8,
+   "span": [
+    76221,
+    76490
+   ],
+   "words": 49
+  },
+  {
+   "category": "Affiliate License-Licensee",
+   "clause_id": "c0024",
+   "clause_sha256": "dbb9af0d4cb6bef672b5e465cb8049b42a9fc80795fa1b7470e8a2f8d2472e71",
+   "contract_id": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+   "rank": 9,
+   "span": [
+    9122,
+    10175
+   ],
+   "words": 166
+  },
+  {
+   "category": "Covenant Not To Sue",
+   "clause_id": "c0347",
+   "clause_sha256": "cc933334abc9fb342b6d80a0aa1a80750255c46b893bfb79ae8bb515bc888642",
+   "contract_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+   "rank": 10,
+   "span": [
+    135585,
+    135973
+   ],
+   "words": 61
+  },
+  {
+   "category": "Termination For Convenience",
+   "clause_id": "c0021",
+   "clause_sha256": "34819f74d4daa8d18dfcc06e51f44f7624613d2c186a402d1f2cf9dc43ce6a48",
+   "contract_id": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+   "rank": 11,
+   "span": [
+    23478,
+    24852
+   ],
+   "words": 225
+  },
+  {
+   "category": "Notice Period To Terminate Renewal",
+   "clause_id": "c0011",
+   "clause_sha256": "7d0a5dd5e2e1f95bee1841dc7fa2e29efa7a6e927622c3e7cea2175566a398c5",
+   "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "rank": 12,
+   "span": [
+    3307,
+    3606
+   ],
+   "words": 51
+  },
+  {
+   "category": "Warranty Duration",
+   "clause_id": "c0028",
+   "clause_sha256": "b84fdfe831b2093505e3b7d19a429a9390400279e62f2acc1a09f06a7dd68f65",
+   "contract_id": "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+   "rank": 13,
+   "span": [
+    9650,
+    10881
+   ],
+   "words": 182
+  },
+  {
+   "category": "Agreement Date",
+   "clause_id": "c0000",
+   "clause_sha256": "2f1e7f7eb2aa0ee0d2de4976b8ceccccf618e24a4ea57bb8f75dd33c96477dac",
+   "contract_id": "MACY_S,INC_05_11_2020-EX-99.4-JOINT FILING AGREEMENT",
+   "rank": 14,
+   "span": [
+    0,
+    1397
+   ],
+   "words": 216
+  },
+  {
+   "category": "License Grant",
+   "clause_id": "c0238",
+   "clause_sha256": "a6ac61f9825c4b6173201cfd2cc7a0e018dbf2f648473601ca33b82a4391a36b",
+   "contract_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+   "rank": 15,
+   "span": [
+    90029,
+    90303
+   ],
+   "words": 41
+  },
+  {
+   "category": "Change Of Control",
+   "clause_id": "c0342",
+   "clause_sha256": "5cd19fbbc3fc361bb466a1037c4058ccec3576c2889e117743c48e6d2321f17e",
+   "contract_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+   "rank": 16,
+   "span": [
+    133959,
+    134366
+   ],
+   "words": 64
+  },
+  {
+   "category": "Document Name",
+   "clause_id": "c0000",
+   "clause_sha256": "b79c084f992a2fa7ca5099831ab5c4019f77277c0e02dd69e2b8fbb1b3a1fc95",
+   "contract_id": "NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement",
+   "rank": 17,
+   "span": [
+    0,
+    466
+   ],
+   "words": 64
+  },
+  {
+   "category": "Exclusivity",
+   "clause_id": "c0014",
+   "clause_sha256": "8457c5921b25ca132b01a65a3469d744f75bc2529fbc9359e39073ce34dcd971",
+   "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "rank": 18,
+   "span": [
+    4477,
+    4774
+   ],
+   "words": 38
+  },
+  {
+   "category": "Irrevocable Or Perpetual License",
+   "clause_id": "c0236",
+   "clause_sha256": "8007cf1d4c2b3d7c6aac764f951ceb59c73e146e72b0725b223a2e8945d2249e",
+   "contract_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+   "rank": 19,
+   "span": [
+    89073,
+    89838
+   ],
+   "words": 113
+  },
+  {
+   "category": "Non-Compete",
+   "clause_id": "c0023",
+   "clause_sha256": "1af211cf2dd38c07ffe1ae220fddc82ef56c9d63e5f957ced88f9a9b6d14bd67",
+   "contract_id": "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+   "rank": 20,
+   "span": [
+    5769,
+    6186
+   ],
+   "words": 70
+  },
+  {
+   "category": "Parties",
+   "clause_id": "c0004",
+   "clause_sha256": "13b45d261c70c3bff03d3ce92e874101985fe2f168a6de282567fc8d23085a12",
+   "contract_id": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2",
+   "rank": 21,
+   "span": [
+    746,
+    1224
+   ],
+   "words": 76
+  },
+  {
+   "category": "Revenue/Profit Sharing",
+   "clause_id": "c0015",
+   "clause_sha256": "ba0520815f1294c8df3ca587ea9bb9446b3728ffdc3d3419cb1426828c57e61d",
+   "contract_id": "NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement",
+   "rank": 22,
+   "span": [
+    16173,
+    16491
+   ],
+   "words": 51
+  },
+  {
+   "category": "Uncapped Liability",
+   "clause_id": "c0080",
+   "clause_sha256": "d89d3c948ff0a767743376341dac8e02fd4164e95f7d2042931692dfa320c700",
+   "contract_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+   "rank": 23,
+   "span": [
+    30969,
+    31148
+   ],
+   "words": 30
+  },
+  {
+   "category": "Insurance",
+   "clause_id": "c0091",
+   "clause_sha256": "57a1e3e1bff725fd2d2e5ead249d7885fa407c1ac0904bc891d35d1b461e31a5",
+   "contract_id": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
+   "rank": 24,
+   "span": [
+    57196,
+    58099
+   ],
+   "words": 134
+  },
+  {
+   "category": "Non-Transferable License",
+   "clause_id": "c0022",
+   "clause_sha256": "b854f8ad16a9c663c16718dab59e0bfd7b41dde869a595549a3ff387fc9399e9",
+   "contract_id": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+   "rank": 25,
+   "span": [
+    7799,
+    8296
+   ],
+   "words": 79
+  },
+  {
+   "category": "Ip Ownership Assignment",
+   "clause_id": "c0003",
+   "clause_sha256": "d8ad473be6e88489f1e715519b5e2cdbd4ceff70cbfa1c0255bdfee6ba2462b0",
+   "contract_id": "VERSOTECHNOLOGIESINC_12_28_2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
+   "rank": 26,
+   "span": [
+    1167,
+    2218
+   ],
+   "words": 160
+  },
+  {
+   "category": "Joint Ip Ownership",
+   "clause_id": "c0085",
+   "clause_sha256": "c152111bb3c9fd9412e64a77fa02f37df6627450c811459a585406c039eb77cf",
+   "contract_id": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+   "rank": 27,
+   "span": [
+    48366,
+    49296
+   ],
+   "words": 157
+  },
+  {
+   "category": "Minimum Commitment",
+   "clause_id": "c0028",
+   "clause_sha256": "c4b43ef3d1a8a79965fea0926c794375c97ce53520e40cc811c79535869dca8f",
+   "contract_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+   "rank": 28,
+   "span": [
+    7332,
+    7594
+   ],
+   "words": 41
+  },
+  {
+   "category": "Post-Termination Services",
+   "clause_id": "c0029",
+   "clause_sha256": "a55b10e76368a23203c029f55356407d62efbe3dfb993dee3e00cedfa46857a0",
+   "contract_id": "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+   "rank": 29,
+   "span": [
+    10749,
+    11558
+   ],
+   "words": 132
+  },
+  {
+   "category": "Anti-Assignment",
+   "clause_id": "c0103",
+   "clause_sha256": "9f3a1766a26654ec4f4a4b8e5fd7f2a6429831c488f2b6d0b5e9c6b031c597ed",
+   "contract_id": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
+   "rank": 30,
+   "span": [
+    64401,
+    65056
+   ],
+   "words": 104
+  },
+  {
+   "category": "Audit Rights",
+   "clause_id": "c0060",
+   "clause_sha256": "a401dd95b4b9dd6d63e9da67fc07a41ad836ae679a0590f0dbbe858d4e51e5d5",
+   "contract_id": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
+   "rank": 31,
+   "span": [
+    34827,
+    35612
+   ],
+   "words": 111
+  },
+  {
+   "category": "Expiration Date",
+   "clause_id": "c0056",
+   "clause_sha256": "0096b8e39d815ecc8469e02c0f3a3efabc53d5abe76bffac324707c84cfd6247",
+   "contract_id": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+   "rank": 32,
+   "span": [
+    26952,
+    27479
+   ],
+   "words": 88
+  },
+  {
+   "category": "Cap On Liability",
+   "clause_id": "c0013",
+   "clause_sha256": "f31f1b8d385751c6c290b36f8b9006fc74e35c810dfc208d262623d0ef5a315f",
+   "contract_id": "MSCIINC_02_28_2008-EX-10.10-",
+   "rank": 33,
+   "span": [
+    4317,
+    4831
+   ],
+   "words": 82
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0012",
+   "clause_sha256": "b38859e43c2a42062b2a32ae4425d0012ba43ad84b64c3f5b4c2476a6e244db3",
+   "contract_id": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+   "rank": 34,
+   "span": [
+    4747,
+    5036
+   ],
+   "words": 44
+  },
+  {
+   "category": "Governing Law",
+   "clause_id": "c0150",
+   "clause_sha256": "87c448b37a0f89aec69b1e44bf2259301b744285e0cf79746b1e5602104bc6ec",
+   "contract_id": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+   "rank": 35,
+   "span": [
+    98263,
+    99685
+   ],
+   "words": 223
+  },
+  {
+   "category": "Competitive Restriction Exception",
+   "clause_id": "c0055",
+   "clause_sha256": "0b1f114ec4aec81d88f66058df2c99b4edd5440a29e4c435eda5fa75293915bc",
+   "contract_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+   "rank": 36,
+   "span": [
+    17024,
+    17252
+   ],
+   "words": 32
+  },
+  {
+   "category": "Most Favored Nation",
+   "clause_id": "c0065",
+   "clause_sha256": "e6f298733270df0157d4094ee0bfb0a81179cff8d5236220abe46ed1bc9e59f0",
+   "contract_id": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+   "rank": 37,
+   "span": [
+    30835,
+    31669
+   ],
+   "words": 126
+  },
+  {
+   "category": "Rofr/Rofo/Rofn",
+   "clause_id": "c0016",
+   "clause_sha256": "accc2644bcba440193f8a50845bc7f7b44450ca1706156610224788875bd04ab",
+   "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "rank": 38,
+   "span": [
+    5267,
+    5799
+   ],
+   "words": 79
+  },
+  {
+   "category": "Termination For Convenience",
+   "clause_id": "c0013",
+   "clause_sha256": "cd262e3bdef114f3b027aa5aaea65ef89acb54dae8656d72efb97869142d7fe9",
+   "contract_id": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+   "rank": 39,
+   "span": [
+    5471,
+    6122
+   ],
+   "words": 104
+  },
+  {
+   "category": "Notice Period To Terminate Renewal",
+   "clause_id": "c0064",
+   "clause_sha256": "81355746bf3a26af397a25b2f7e7452e2b81d0da93d48d8618a823c6048fec8b",
+   "contract_id": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
+   "rank": 40,
+   "span": [
+    37599,
+    38442
+   ],
+   "words": 137
+  },
+  {
+   "category": "Warranty Duration",
+   "clause_id": "c0006",
+   "clause_sha256": "453e1d34a718cc581cae076232fa8cc0221d087619c9b3751ebaa095be2ba687",
+   "contract_id": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4",
+   "rank": 41,
+   "span": [
+    1661,
+    2690
+   ],
+   "words": 149
+  },
+  {
+   "category": "Agreement Date",
+   "clause_id": "c0003",
+   "clause_sha256": "5c6fdac76592425b3950bfb2965484584f027ac84d5d86e8818b072df4edb5ea",
+   "contract_id": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
+   "rank": 42,
+   "span": [
+    3605,
+    3878
+   ],
+   "words": 45
+  },
+  {
+   "category": "License Grant",
+   "clause_id": "c0012",
+   "clause_sha256": "07960b0864e930946465e02d6e562efc64213954fefee345b6f31896b6f9dd47",
+   "contract_id": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+   "rank": 43,
+   "span": [
+    13101,
+    14309
+   ],
+   "words": 170
+  },
+  {
+   "category": "Change Of Control",
+   "clause_id": "c0048",
+   "clause_sha256": "c663569aeaf2a2e0fb65a0f43866468d7c18434baed314edfabd13183e862292",
+   "contract_id": "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+   "rank": 44,
+   "span": [
+    21519,
+    21832
+   ],
+   "words": 48
+  },
+  {
+   "category": "Document Name",
+   "clause_id": "c0000",
+   "clause_sha256": "8276e66c2bf4022fdc1cc14aabda19962ee7b1c4739977fe548d1d46e8465402",
+   "contract_id": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4",
+   "rank": 45,
+   "span": [
+    0,
+    389
+   ],
+   "words": 55
+  },
+  {
+   "category": "Exclusivity",
+   "clause_id": "c0005",
+   "clause_sha256": "2e66ab81eba288895d53c05ef4e0a88d85c691f8865f3871084d863d0efc8575",
+   "contract_id": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "rank": 46,
+   "span": [
+    1273,
+    1747
+   ],
+   "words": 74
+  },
+  {
+   "category": "Irrevocable Or Perpetual License",
+   "clause_id": "c0009",
+   "clause_sha256": "832baf1b92182a95db31a1ae3cc2e5c6a76f05bc2d3ef54b394f660e05f1c1d4",
+   "contract_id": "MSCIINC_02_28_2008-EX-10.10-",
+   "rank": 47,
+   "span": [
+    3034,
+    3357
+   ],
+   "words": 46
+  },
+  {
+   "category": "Non-Compete",
+   "clause_id": "c0024",
+   "clause_sha256": "ca3c7e808ad680f0a1c942651e94bea60e5e58afb9d12a877c6bd2e33017aa1b",
+   "contract_id": "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+   "rank": 48,
+   "span": [
+    6188,
+    6402
+   ],
+   "words": 39
+  },
+  {
+   "category": "Parties",
+   "clause_id": "c0005",
+   "clause_sha256": "33e71681631a83fb98026e15f1befcbdc876a766ffc49f2c373a3ed41b690194",
+   "contract_id": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2",
+   "rank": 49,
+   "span": [
+    1226,
+    1695
+   ],
+   "words": 70
+  },
+  {
+   "category": "Revenue/Profit Sharing",
+   "clause_id": "c0060",
+   "clause_sha256": "c5891fc63f7deae7b3700dec2745a017cdbe8c9f3d4b57480b5a9bfec4bfe3a0",
+   "contract_id": "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+   "rank": 50,
+   "span": [
+    26781,
+    26983
+   ],
+   "words": 36
+  },
+  {
+   "category": "Uncapped Liability",
+   "clause_id": "c0052",
+   "clause_sha256": "652e743ddc0767f763d9c04a082463aedd2bb642a475f7962761c6452eb22209",
+   "contract_id": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+   "rank": 51,
+   "span": [
+    25866,
+    26292
+   ],
+   "words": 70
+  },
+  {
+   "category": "Insurance",
+   "clause_id": "c0020",
+   "clause_sha256": "f638b646bcd583d14614b9bc1b30262ee32a60a1f51e9b4ce7c1d427a57aee29",
+   "contract_id": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+   "rank": 52,
+   "span": [
+    22107,
+    22584
+   ],
+   "words": 81
+  },
+  {
+   "category": "Non-Transferable License",
+   "clause_id": "c0030",
+   "clause_sha256": "79bd8dae5c2d7810944f30c0ac495a588f2f217df51e5885930463bb3a4808fd",
+   "contract_id": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+   "rank": 53,
+   "span": [
+    11262,
+    12170
+   ],
+   "words": 136
+  },
+  {
+   "category": "Ip Ownership Assignment",
+   "clause_id": "c0006",
+   "clause_sha256": "60476b444b2852ed9ee32495f06ef8fedebc5247245295cf9b02c976d93acd13",
+   "contract_id": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+   "rank": 54,
+   "span": [
+    7913,
+    9192
+   ],
+   "words": 208
+  },
+  {
+   "category": "Post-Termination Services",
+   "clause_id": "c0022",
+   "clause_sha256": "28a9d6d0f5b6fc42cdbbbbe737384b6b5f81de58706ba4d24d9afa1f7efdf7f7",
+   "contract_id": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+   "rank": 55,
+   "span": [
+    24854,
+    26168
+   ],
+   "words": 198
+  },
+  {
+   "category": "Anti-Assignment",
+   "clause_id": "c0015",
+   "clause_sha256": "120dd7562e1e5e2114aee6008d0a44022c1ead355788d0bf352d9d63d2fa9d15",
+   "contract_id": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+   "rank": 56,
+   "span": [
+    6292,
+    6612
+   ],
+   "words": 53
+  },
+  {
+   "category": "Expiration Date",
+   "clause_id": "c0054",
+   "clause_sha256": "f60573594f9ec4726a7192189848696921fc2dcbd90d3c74ee8d15b6f714e769",
+   "contract_id": "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+   "rank": 57,
+   "span": [
+    26355,
+    26723
+   ],
+   "words": 64
+  },
+  {
+   "category": "Cap On Liability",
+   "clause_id": "c0034",
+   "clause_sha256": "faae9ab68ca5ecc89084722ed527d8e2f8a1365ce888ab8b46e4fd9ddd47afc2",
+   "contract_id": "NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement",
+   "rank": 58,
+   "span": [
+    47190,
+    48682
+   ],
+   "words": 227
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0006",
+   "clause_sha256": "52c282d213f16be17c4a4ca98f844281c598f156370c1c34d0565c1ccf13bb0d",
+   "contract_id": "NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement",
+   "rank": 59,
+   "span": [
+    5589,
+    6273
+   ],
+   "words": 103
+  },
+  {
+   "category": "Governing Law",
+   "clause_id": "c0020",
+   "clause_sha256": "bc88643fd573364b928f25a85be63bc560a5733f91ae1e164eaa8a50d7b2e662",
+   "contract_id": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+   "rank": 60,
+   "span": [
+    5627,
+    5877
+   ],
+   "words": 42
+  },
+  {
+   "category": "Notice Period To Terminate Renewal",
+   "clause_id": "c0007",
+   "clause_sha256": "f2656750837897488f7b2b4e454dca67115bd2c25f796b6e7c57ed450ae47334",
+   "contract_id": "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+   "rank": 61,
+   "span": [
+    13575,
+    15025
+   ],
+   "words": 239
+  },
+  {
+   "category": "Warranty Duration",
+   "clause_id": "c0012",
+   "clause_sha256": "beeee0c885cc6029f55e1a80c6d5535e2405f7fee0dcca36bf1354274b95ebb1",
+   "contract_id": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+   "rank": 62,
+   "span": [
+    2652,
+    3073
+   ],
+   "words": 68
+  },
+  {
+   "category": "Agreement Date",
+   "clause_id": "c0000",
+   "clause_sha256": "ebf0e5bc7504f20b1cc8c95d27acb49d9139847ab4e7c0a921e90c6282db1d10",
+   "contract_id": "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+   "rank": 63,
+   "span": [
+    0,
+    263
+   ],
+   "words": 42
+  },
+  {
+   "category": "Document Name",
+   "clause_id": "c0032",
+   "clause_sha256": "9d81f438283d792068468906db4f5c9e7711a02d567c0387a8b61230ccd96025",
+   "contract_id": "MSCIINC_02_28_2008-EX-10.10-",
+   "rank": 64,
+   "span": [
+    11062,
+    11348
+   ],
+   "words": 45
+  },
+  {
+   "category": "Irrevocable Or Perpetual License",
+   "clause_id": "c0008",
+   "clause_sha256": "e6b5ba1ae59f914cc5dbc3633e4437095ee50f596487b7274e8e31ea09ebe745",
+   "contract_id": "MSCIINC_02_28_2008-EX-10.10-",
+   "rank": 65,
+   "span": [
+    2728,
+    3032
+   ],
+   "words": 44
+  },
+  {
+   "category": "Parties",
+   "clause_id": "c0001",
+   "clause_sha256": "ebe141ea0c3ff08b1d64c40657e06c0d5c85ec6c9c49ded409c1fe19a6038504",
+   "contract_id": "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+   "rank": 66,
+   "span": [
+    265,
+    468
+   ],
+   "words": 30
+  },
+  {
+   "category": "Insurance",
+   "clause_id": "c0021",
+   "clause_sha256": "481887704972e2847ca62c3b4d32a4718c5e5c900ae38c4315c9f9360e4f0e5d",
+   "contract_id": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+   "rank": 67,
+   "span": [
+    5879,
+    6245
+   ],
+   "words": 61
+  },
+  {
+   "category": "Anti-Assignment",
+   "clause_id": "c0014",
+   "clause_sha256": "f4e954e1fe963e7e0a3086f4a145e3800062d847c218e2b937ab490974d79151",
+   "contract_id": "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement",
+   "rank": 68,
+   "span": [
+    21571,
+    22754
+   ],
+   "words": 189
+  },
+  {
+   "category": "Expiration Date",
+   "clause_id": "c0004",
+   "clause_sha256": "f8f54acb47249dde4bbbb0d2f0d2cb3255eb83fdff8cca687d7525b10eaa691c",
+   "contract_id": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+   "rank": 69,
+   "span": [
+    1019,
+    2520
+   ],
+   "words": 250
+  },
+  {
+   "category": "Cap On Liability",
+   "clause_id": "c0012",
+   "clause_sha256": "20c13ce0eed0b796965f1deb667cbc7ed66add682a1d1493c1bcca7702845efc",
+   "contract_id": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+   "rank": 70,
+   "span": [
+    11307,
+    12244
+   ],
+   "words": 145
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0011",
+   "clause_sha256": "727a25b1797d50fe4df5bdcd35270dfdfc3a5d2b772aca815fe2366c1064d016",
+   "contract_id": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+   "rank": 71,
+   "span": [
+    15475,
+    15997
+   ],
+   "words": 77
+  },
+  {
+   "category": "Governing Law",
+   "clause_id": "c0040",
+   "clause_sha256": "674a64318e522ded4e88fa26754c079294cc50675a8324206ba2893f5ca24e63",
+   "contract_id": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2",
+   "rank": 72,
+   "span": [
+    10945,
+    11639
+   ],
+   "words": 114
+  },
+  {
+   "category": "Agreement Date",
+   "clause_id": "c0000",
+   "clause_sha256": "1f3a0b84c0ca4040127dc701795aed4d4d663ac38335eb4bbbb51d2bec1e09ad",
+   "contract_id": "VERSOTECHNOLOGIESINC_12_28_2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
+   "rank": 73,
+   "span": [
+    0,
+    328
+   ],
+   "words": 42
+  },
+  {
+   "category": "Document Name",
+   "clause_id": "c0017",
+   "clause_sha256": "6b179c0fc6fc358da8344a8d6411439ecd42d7dba032c6d8c2dec66d256704c7",
+   "contract_id": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+   "rank": 74,
+   "span": [
+    26089,
+    26306
+   ],
+   "words": 45
+  },
+  {
+   "category": "Parties",
+   "clause_id": "c0001",
+   "clause_sha256": "6548803d2889920c20d1d49297e5ab20ac9ab1bf62003ca4b1a0ffc9b40a4863",
+   "contract_id": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2",
+   "rank": 75,
+   "span": [
+    122,
+    354
+   ],
+   "words": 33
+  },
+  {
+   "category": "Insurance",
+   "clause_id": "c0019",
+   "clause_sha256": "f8167fbcc8c3ad7f24f9a3a5feca4841219f0273ea8c16d751ff71adc119de6b",
+   "contract_id": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+   "rank": 76,
+   "span": [
+    20641,
+    22105
+   ],
+   "words": 206
+  },
+  {
+   "category": "Expiration Date",
+   "clause_id": "c0018",
+   "clause_sha256": "863560d85c8720ee65e876fdf6c0547028a6b7a0e1a5d1963ce2723f1f2fcf14",
+   "contract_id": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+   "rank": 77,
+   "span": [
+    5214,
+    5525
+   ],
+   "words": 56
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0000",
+   "clause_sha256": "169df21d9b86ca42e6ec7bfbc7bcfe183f1f7ee77703da421ae5898372900459",
+   "contract_id": "BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendment",
+   "rank": 78,
+   "span": [
+    0,
+    631
+   ],
+   "words": 93
+  },
+  {
+   "category": "Governing Law",
+   "clause_id": "c0010",
+   "clause_sha256": "a7e888fdbe162de89569c1c705c31c2b7956b8eb60f24d45ea0d029f028505f5",
+   "contract_id": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+   "rank": 79,
+   "span": [
+    14659,
+    15473
+   ],
+   "words": 138
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0000",
+   "clause_sha256": "1936903e6cf4b44f34caab1fd3f5e0b7b04366b022cb2f96c4dc79d59d2847e5",
+   "contract_id": "NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT",
+   "rank": 80,
+   "span": [
+    0,
+    268
+   ],
+   "words": 38
+  }
+ ],
+ "eligible_clauses": 391,
+ "eval": [
+  {
+   "category": "Ip Ownership Assignment",
+   "clause_id": "c0016",
+   "clause_sha256": "4e1fe4b08a4b0da15f1e07bd004875ff25c380c5e4d8ed617412c40d919fdc42",
+   "contract_id": "VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
+   "rank": 1,
+   "span": [
+    8235,
+    9446
+   ],
+   "words": 189
+  },
+  {
+   "category": "Most Favored Nation",
+   "clause_id": "c0081",
+   "clause_sha256": "666dc010042a818b0bada4400a482cad32128ff4c9e026ab74084e62b6ff42b0",
+   "contract_id": "VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT",
+   "rank": 2,
+   "span": [
+    38700,
+    39037
+   ],
+   "words": 55
+  },
+  {
+   "category": "Unlimited/All-You-Can-Eat-License",
+   "clause_id": "c0058",
+   "clause_sha256": "8545f8d0466adce580e20ed96b6492bf425ed886f7ab22c6a821e7841e353127",
+   "contract_id": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+   "rank": 3,
+   "span": [
+    25267,
+    26188
+   ],
+   "words": 134
+  },
+  {
+   "category": "Irrevocable Or Perpetual License",
+   "clause_id": "c0151",
+   "clause_sha256": "ecc904488d941a16be600874701ae22fb0131b89dc371e94423bb2baf35c60f9",
+   "contract_id": "VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT",
+   "rank": 4,
+   "span": [
+    80750,
+    81081
+   ],
+   "words": 50
+  },
+  {
+   "category": "Non-Disparagement",
+   "clause_id": "c0010",
+   "clause_sha256": "77802bc53ca6d4a5e5d7b5c43d90b977fdbb647688ace5a2899db9ae89fce598",
+   "contract_id": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement",
+   "rank": 5,
+   "span": [
+    15519,
+    16528
+   ],
+   "words": 148
+  },
+  {
+   "category": "Price Restrictions",
+   "clause_id": "c0012",
+   "clause_sha256": "c476a5587791c2684ee6bdd64938688b66e5fe25a4110eaac71f8205e3898f5e",
+   "contract_id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.6_11951677_EX-10.6_License Agreement",
+   "rank": 6,
+   "span": [
+    20345,
+    21757
+   ],
+   "words": 237
+  },
+  {
+   "category": "Renewal Term",
+   "clause_id": "c0017",
+   "clause_sha256": "a5be793b2f02e16c37de83909315ad1759af5b1005af1d5229c45217ef1ca8b6",
+   "contract_id": "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+   "rank": 7,
+   "span": [
+    5203,
+    5462
+   ],
+   "words": 45
+  },
+  {
+   "category": "Rofr/Rofo/Rofn",
+   "clause_id": "c0036",
+   "clause_sha256": "6fdbf78dd20ad9a9d4ce47011eee2763f3564d127312786bd91b81072174cc4e",
+   "contract_id": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+   "rank": 8,
+   "span": [
+    10129,
+    10835
+   ],
+   "words": 106
+  },
+  {
+   "category": "Third Party Beneficiary",
+   "clause_id": "c0053",
+   "clause_sha256": "4b5edbb310f66d4de54451c525187881121bc5c7b3c64dca71d68a7ea995b8bc",
+   "contract_id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 9,
+   "span": [
+    61448,
+    62096
+   ],
+   "words": 103
+  },
+  {
+   "category": "Change Of Control",
+   "clause_id": "c0018",
+   "clause_sha256": "fd3bafe4e4507bd657ab3bdc9bfbb6a8356fce770f009487232e9c2cbf6b8131",
+   "contract_id": "KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+   "rank": 10,
+   "span": [
+    26235,
+    27456
+   ],
+   "words": 203
+  },
+  {
+   "category": "Joint Ip Ownership",
+   "clause_id": "c0017",
+   "clause_sha256": "4c7cebbcf59e2858ad4d5e199422da372b4d341161f402510b42d8352b3ae36d",
+   "contract_id": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+   "rank": 11,
+   "span": [
+    5551,
+    5995
+   ],
+   "words": 62
+  },
+  {
+   "category": "License Grant",
+   "clause_id": "c0013",
+   "clause_sha256": "6b48ccfc8597ea2fe25b579a374e8352fef4f18a260464c75125f0a90cd60984",
+   "contract_id": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+   "rank": 12,
+   "span": [
+    21507,
+    22905
+   ],
+   "words": 217
+  },
+  {
+   "category": "Termination For Convenience",
+   "clause_id": "c0002",
+   "clause_sha256": "a3e88b202d61e97ebf18026fe296a4e9556bcbcc72747d8bd4775a3f3aaf914a",
+   "contract_id": "COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement",
+   "rank": 13,
+   "span": [
+    4195,
+    4435
+   ],
+   "words": 41
+  },
+  {
+   "category": "Uncapped Liability",
+   "clause_id": "c0214",
+   "clause_sha256": "5972ea7230aa1bfc37a0cba949c2595a06fe3975501c636ae03f59f41bf7a05e",
+   "contract_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 14,
+   "span": [
+    97685,
+    98205
+   ],
+   "words": 83
+  },
+  {
+   "category": "Affiliate License-Licensee",
+   "clause_id": "c0087",
+   "clause_sha256": "6bea6f3085137c8abd6f93cc82b82b346e5145b819c2d7220385efb12b9f6d30",
+   "contract_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 15,
+   "span": [
+    40916,
+    41657
+   ],
+   "words": 104
+  },
+  {
+   "category": "Agreement Date",
+   "clause_id": "c0000",
+   "clause_sha256": "7a8a1e2277c043d157f1e17e8dff51213ddff876267ffc2e6832d56a6d044e65",
+   "contract_id": "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+   "rank": 16,
+   "span": [
+    0,
+    257
+   ],
+   "words": 37
+  },
+  {
+   "category": "Competitive Restriction Exception",
+   "clause_id": "c0003",
+   "clause_sha256": "55c882e4dcb36f845dfbe475465b5c1e8fcde6f26281d75fd3d44ccc3c9436bd",
+   "contract_id": "EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+   "rank": 17,
+   "span": [
+    2585,
+    3231
+   ],
+   "words": 102
+  },
+  {
+   "category": "Document Name",
+   "clause_id": "c0001",
+   "clause_sha256": "ef3efa7dbb55afd61227eb0e6184311589605c1e961c61128163c1625485822d",
+   "contract_id": "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+   "rank": 18,
+   "span": [
+    259,
+    832
+   ],
+   "words": 77
+  },
+  {
+   "category": "Expiration Date",
+   "clause_id": "c0018",
+   "clause_sha256": "9583b7e68317c0863bf4a8bfcdbbe510ad4163718394dee0ef2277f4579ded5b",
+   "contract_id": "VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
+   "rank": 19,
+   "span": [
+    11515,
+    12695
+   ],
+   "words": 182
+  },
+  {
+   "category": "Liquidated Damages",
+   "clause_id": "c0068",
+   "clause_sha256": "6551e0ae27100dc8f31ecf70c29c3ed075a96c1331ec14b7576c2d6332af7167",
+   "contract_id": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+   "rank": 20,
+   "span": [
+    111286,
+    111690
+   ],
+   "words": 61
+  },
+  {
+   "category": "No-Solicit Of Employees",
+   "clause_id": "c0134",
+   "clause_sha256": "bc284e4d58d2a57d505ed81ff94de001764a20373a6ba9c38fea045998aded58",
+   "contract_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 21,
+   "span": [
+    62813,
+    63139
+   ],
+   "words": 49
+  },
+  {
+   "category": "Notice Period To Terminate Renewal",
+   "clause_id": "c0061",
+   "clause_sha256": "63101611eca4c30ff2dce52cd90bd56831b16bbc2d0317daf374c587baabcbc9",
+   "contract_id": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+   "rank": 22,
+   "span": [
+    18401,
+    18870
+   ],
+   "words": 79
+  },
+  {
+   "category": "Volume Restriction",
+   "clause_id": "c0028",
+   "clause_sha256": "2f2f258a0920403f2503c974f3896b10e634eb7d5f37795405cb701d05c4c82d",
+   "contract_id": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+   "rank": 23,
+   "span": [
+    7307,
+    8038
+   ],
+   "words": 112
+  },
+  {
+   "category": "Non-Compete",
+   "clause_id": "c0091",
+   "clause_sha256": "1e2bc969be048984645499be33282f3af7253c5d41830018747b238b07526b4c",
+   "contract_id": "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+   "rank": 24,
+   "span": [
+    28838,
+    29284
+   ],
+   "words": 72
+  },
+  {
+   "category": "Parties",
+   "clause_id": "c0006",
+   "clause_sha256": "7e79e358b40ca719ec98b3f4d87a62b7070afd7397094923b9a4a208e2d30a22",
+   "contract_id": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement2",
+   "rank": 25,
+   "span": [
+    3160,
+    3502
+   ],
+   "words": 45
+  },
+  {
+   "category": "Exclusivity",
+   "clause_id": "c0005",
+   "clause_sha256": "8ee94f2f2cf15f7d3d9184994d116525fcf907d5c8279736aa195f0962b06f01",
+   "contract_id": "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement",
+   "rank": 26,
+   "span": [
+    2017,
+    3004
+   ],
+   "words": 161
+  },
+  {
+   "category": "Insurance",
+   "clause_id": "c0130",
+   "clause_sha256": "ecd28c08d8618702309ddc25397232c8ac2e04ff67d203540348a93f973a42cc",
+   "contract_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 27,
+   "span": [
+    60230,
+    60812
+   ],
+   "words": 86
+  },
+  {
+   "category": "Non-Transferable License",
+   "clause_id": "c0015",
+   "clause_sha256": "49f8c228f45ea33f903029cab26ebfb6a095b52d32284c82d26865acc48ad795",
+   "contract_id": "CURAEGISTECHNOLOGIES,INC_05_26_2010-EX-1-CORPORATE SPONSORSHIP AGREEMENT",
+   "rank": 28,
+   "span": [
+    3648,
+    4717
+   ],
+   "words": 171
+  },
+  {
+   "category": "Post-Termination Services",
+   "clause_id": "c0066",
+   "clause_sha256": "a387da1adf65ac41ef80f76ffaf150b832772affd6b132b72a96fbdd76b4d847",
+   "contract_id": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+   "rank": 29,
+   "span": [
+    19702,
+    20019
+   ],
+   "words": 50
+  },
+  {
+   "category": "Warranty Duration",
+   "clause_id": "c0014",
+   "clause_sha256": "e776b742de946dfca64b7a8fa5eec4861298e23654b6e1cdb9f82acc2dce80b0",
+   "contract_id": "KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+   "rank": 30,
+   "span": [
+    19764,
+    21203
+   ],
+   "words": 220
+  },
+  {
+   "category": "Revenue/Profit Sharing",
+   "clause_id": "c0008",
+   "clause_sha256": "b6705ff221c63e279f823278d595f9373b400973e4ceae9bb4a5dd1feb8e10c4",
+   "contract_id": "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement",
+   "rank": 31,
+   "span": [
+    4623,
+    5655
+   ],
+   "words": 170
+  },
+  {
+   "category": "Anti-Assignment",
+   "clause_id": "c0038",
+   "clause_sha256": "dd9ce08ccfbbd5c7fd85667a0ff8f8ad85d6a2fee736cfcfb1fc7dbf49c17969",
+   "contract_id": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+   "rank": 32,
+   "span": [
+    62463,
+    63842
+   ],
+   "words": 226
+  },
+  {
+   "category": "Governing Law",
+   "clause_id": "c0048",
+   "clause_sha256": "235be1a5d8fb4e9e0a7b795b6f539071d364e07669e4ddfbfec0e65da10709ee",
+   "contract_id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+   "rank": 33,
+   "span": [
+    52782,
+    53245
+   ],
+   "words": 68
+  },
+  {
+   "category": "Minimum Commitment",
+   "clause_id": "c0007",
+   "clause_sha256": "c8bc45bd499301f115c1d3c1f3e96403143e45db776a19866f56c997eee174de",
+   "contract_id": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+   "rank": 34,
+   "span": [
+    1355,
+    1853
+   ],
+   "words": 69
+  },
+  {
+   "category": "Cap On Liability",
+   "clause_id": "c0051",
+   "clause_sha256": "0e8e51cfeb52434361eb00fa9841af279f9f2eef8c35dc2659584037e7bbe282",
+   "contract_id": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+   "rank": 35,
+   "span": [
+    14779,
+    15532
+   ],
+   "words": 128
+  },
+  {
+   "category": "Effective Date",
+   "clause_id": "c0069",
+   "clause_sha256": "9bdb281f96d98d87ba1cecfe525456f4670ed893be5d42972ba97cd33bd4f0ab",
+   "contract_id": "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+   "rank": 36,
+   "span": [
+    111692,
+    113188
+   ],
+   "words": 212
+  },
+  {
+   "category": "Audit Rights",
+   "clause_id": "c0044",
+   "clause_sha256": "455f730ac7014b7f0bb6d7b1aa332cab427e710e8ff2e98a60b3b1ce534702d8",
+   "contract_id": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+   "rank": 37,
+   "span": [
+    12319,
+    12740
+   ],
+   "words": 75
+  },
+  {
+   "category": "Non-Disparagement",
+   "clause_id": "c0019",
+   "clause_sha256": "9aeb0a9b13c36a256012f780d4870cb8df6896b8641e162483816f7006c87a77",
+   "contract_id": "SmartRxSystemsInc_20180914_1-A_EX1A-6 MAT CTRCT_11351705_EX1A-6 MAT CTRCT_Distributor Agreement",
+   "rank": 38,
+   "span": [
+    29744,
+    31186
+   ],
+   "words": 234
+  },
+  {
+   "category": "Price Restrictions",
+   "clause_id": "c0017",
+   "clause_sha256": "9674b0b44c196cf0f99669cef38076e89d4bc79680532fa2edc183d3d5c901e6",
+   "contract_id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.6_11951677_EX-10.6_License Agreement",
+   "rank": 39,
+   "span": [
+    27944,
+    28739
+   ],
+   "words": 131
+  },
+  {
+   "category": "Renewal Term",
+   "clause_id": "c0092",
+   "clause_sha256": "2f3defd0389b4cb549db28d57993cc3eb8f33aeb5fca0f829599ec602a5550e3",
+   "contract_id": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+   "rank": 40,
+   "span": [
+    49552,
+    50316
+   ],
+   "words": 122
+  },
+  {
+   "category": "Third Party Beneficiary",
+   "clause_id": "c0002",
+   "clause_sha256": "8fc156a49af3a3858d3df10687ba4e010069aeeb21908f8c1d7c14be94dd064e",
+   "contract_id": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement2",
+   "rank": 41,
+   "span": [
+    2109,
+    2426
+   ],
+   "words": 50
+  },
+  {
+   "category": "Change Of Control",
+   "clause_id": "c0042",
+   "clause_sha256": "fd968295becbef9da2d26b8448d5f11f4ec46593efae909c55f146852173f13f",
+   "contract_id": "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+   "rank": 42,
+   "span": [
+    68476,
+    69936
+   ],
+   "words": 216
+  },
+  {
+   "category": "Joint Ip Ownership",
+   "clause_id": "c0036",
+   "clause_sha256": "d0e5b1c0da35570b6a65550d481513faf3967e3b1fc60b1d64efec0df99f7122",
+   "contract_id": "KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+   "rank": 43,
+   "span": [
+    56240,
+    57345
+   ],
+   "words": 171
+  },
+  {
+   "category": "License Grant",
+   "clause_id": "c0048",
+   "clause_sha256": "69fffb1c0c0de048fcf77bb8d8aefe18c451344250ea9e9044c93c783d4e35a5",
+   "contract_id": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+   "rank": 44,
+   "span": [
+    13877,
+    14222
+   ],
+   "words": 52
+  },
+  {
+   "category": "Termination For Convenience",
+   "clause_id": "c0145",
+   "clause_sha256": "9cba1e8c74873b4fdee87e8a4e693bcbde282138ce134d41937bf057b985f45d",
+   "contract_id": "VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT",
+   "rank": 45,
+   "span": [
+    78157,
+    78670
+   ],
+   "words": 82
+  }
+ ],
+ "notes": [
+  "Pre-registered 2026-12-16, before any label exists.",
+  "Reserve clauses (dev ranks 61-80, eval ranks 33-45) are unlocked strictly in rank order, never chosen by content.",
+  "(a) If after labeling all dev claims from dev ranks 1-60 there are fewer than 40 unsupported: unlock dev ranks 61-80 and label them.",
+  "(b) If still fewer than 40: build the targeted-mutation set (number, duration, party, negation edits of supported claims) in its own file with source=mutation, reported separately, never mixed into the generated-claims numbers.",
+  "(c) If total non-skip labeled claims (dev + eval) are fewer than 200: unlock eval ranks 33-45."
+ ],
+ "registered": "2026-12-16",
+ "rule": {
+  "cap_per_contract": 4,
+  "dev_ranked": 80,
+  "eval_ranked": 45,
+  "max_words": 250,
+  "min_words": 30,
+  "seed": 42
+ },
+ "verifier_split_sha256": "98146539facb12be8c4515062692660e4d971deb71aee61240b9fd79e9a0d3bd"
+}

@@ -1,6 +1,7 @@
 # Pinned model revisions. legal-bert: tokenizer files only so far, no weights.
 models:
-  nlpaueb/legal-bert-base-uncased: 15b570cbf88259610b082a167dacc190124f60f6
-  BAAI/bge-small-en-v1.5: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
   BAAI/bge-reranker-base: 2cfc18c9415c912f9d8155881c133215df768a70
-  "qwen2.5:3b": 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b  # Ollama digest from /api/tags, 2026-12-15
+  BAAI/bge-small-en-v1.5: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+  nlpaueb/legal-bert-base-uncased: 15b570cbf88259610b082a167dacc190124f60f6
+  qwen2.5:3b: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b  # Ollama digest from /api/tags, 2026-12-15

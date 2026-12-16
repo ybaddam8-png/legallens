@@ -13,6 +13,9 @@
 - [ ] Install skills engineering-standards + genai-project, re-run the doc audit (week-1 audit was against general best practice)
 - [x] LLM backend adapters (gemini_client, ollama_client) behind LLMClient
 - [ ] Live eval mode
+- [x] Claim-pool tooling built (stages summarize/claims, scripts make_claims_pool_manifest, generate_claim_pool, label_claims, gold_status; docs/labeling_guidelines.md). Not yet run: manifest, pilot, full run, freeze, labeling
+- [ ] Claim pool: gold target is 200 claims (cut from 240 on 2026-12-10). Pre-registered 2026-12-16, before any label exists. Reserve clauses are unlocked strictly in rank order, never chosen by content: (a) if after labeling all dev claims from dev ranks 1-60 there are fewer than 40 unsupported: unlock dev ranks 61-80 and label them; (b) if still fewer than 40: build the targeted-mutation set in its own file (source="mutation"), reported separately; (c) if total non-skip labeled claims (dev + eval) are fewer than 200: unlock eval ranks 33-45
+- [ ] Old 240 figure still printed in the `note` of data/splits/cuad_split.json and in NOTE of scripts/make_cuad_split.py (a regeneration test compares them, so change both together; the split file hash changes, ids do not)
 - [ ] Eval report must count cached responses where response.model != request.model, so fallback mixing is visible in the ablation
 - [ ] Known gap: adapter-forced temperature, seed and num_ctx are not in the LLM cache key (request.params), so changing random_seed or ollama_num_ctx does not invalidate cached answers
 - [ ] configs/models.lock.yaml with the first model download

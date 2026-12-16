@@ -5,6 +5,7 @@ ollama_model: qwen2.5:3b
 ollama_base_url: http://localhost:11434
 ollama_num_ctx: 4096
 gemini_min_interval_s: 5.0
+local_call_budget: 5000
 max_calls_per_job: 150
 daily_call_budget: 400
 max_regenerations: 2

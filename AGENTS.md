@@ -46,7 +46,7 @@ obs and config are siblings: obs takes plain arguments, never imports config.
   Do not edit them to improve a metric. Freeze = record each file's sha256 in SESSION-LOG.md.
 - Hand-labeled gold sets (JSON Schema in data/gold/schema/): claims, summaries, retrieval_queries,
   conflict_pairs. Clause-type labels come from CUAD, not hand gold.
-- data/gold/seed/ is smoke-only: never in metrics, never in the 240-claim gold set.
+- data/gold/seed/ is smoke-only: never in metrics, never in the 200-claim gold set.
 - Span fields named *_span_raw are char offsets into raw source text, not canonical-normalizer offsets.
 - Test split and gold test claims are read only for the final report; tune on dev.
 

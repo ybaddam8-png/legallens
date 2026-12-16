@@ -92,3 +92,56 @@ def test_gemini_min_interval_reaches_the_pacer(
     settings = _settings(tmp_path, "gemini").model_copy(update={"gemini_min_interval_s": 7.5})
     llm = pipeline_llm.build_llm(settings, _budget(tmp_path))
     assert llm._inner._pacer.min_interval_s == 7.5  # type: ignore[attr-defined]
+
+
+def _rows(path: Path) -> list[tuple[str, int]]:
+    import sqlite3
+    from contextlib import closing
+
+    with closing(sqlite3.connect(path)) as db:
+        return list(db.execute("SELECT day, n FROM calls"))
+
+
+def test_ollama_calls_use_only_the_local_guard(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(pipeline_llm, "OllamaClient", CountingOllama)
+    settings = _settings(tmp_path, "gemini")
+    gemini = BudgetGuard(5, 100, tmp_path / "budget.sqlite")
+    local = pipeline_llm.build_local_budget(settings)
+    llm = pipeline_llm.build_local_llm(settings, local)
+    llm.generate(LLMRequest(prompt="a", model=settings.ollama_model))
+    llm.generate(LLMRequest(prompt="b", model=settings.ollama_model))
+    assert (local.job_calls, gemini.job_calls) == (2, 0)
+    assert _rows(tmp_path / "budget.sqlite") == []
+    assert [n for _, n in _rows(tmp_path / "budget_local.sqlite")] == [2]
+    assert local._max_job == local._max_day == settings.local_call_budget  # noqa: SLF001
+
+
+def test_gemini_calls_use_only_the_gemini_guard(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        pipeline_llm.GeminiClient, "from_key", staticmethod(lambda *_: CountingOllama())
+    )
+    settings = _settings(tmp_path, "ollama")
+    gemini = BudgetGuard(5, 100, tmp_path / "budget.sqlite")
+    local = pipeline_llm.build_local_budget(settings)
+    pipeline_llm.build_gemini_llm(settings, gemini).generate(
+        LLMRequest(prompt="c", model=settings.llm_model)
+    )
+    assert (gemini.job_calls, local.job_calls) == (1, 0)
+    assert [n for _, n in _rows(tmp_path / "budget.sqlite")] == [1]
+    assert _rows(tmp_path / "budget_local.sqlite") == []
+
+
+def test_replay_llm_never_charges_and_misses_raise(tmp_path: Path) -> None:
+    from legallens.domain.errors import CacheMissError
+
+    settings = _settings(tmp_path, "gemini")
+    budget = _budget(tmp_path)
+    with pytest.raises(CacheMissError):
+        pipeline_llm.build_replay_llm(settings, budget).generate(
+            LLMRequest(prompt="never cached", model="m")
+        )
+    assert budget.job_calls == 0

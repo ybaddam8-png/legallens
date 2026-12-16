@@ -33,3 +33,27 @@ def build_llm(settings: Settings, budget: BudgetGuard) -> CachedLLM:
         )
     log.info("llm_client", backend=settings.llm_backend)
     return CachedLLM(LLMCache(ROOT / settings.cache_dir / "llm"), budget, inner)
+
+
+def build_local_budget(settings: Settings) -> BudgetGuard:
+    """Own guard and SQLite file for Ollama: local calls never touch the Gemini daily row."""
+    return BudgetGuard(
+        settings.local_call_budget,
+        settings.local_call_budget,
+        ROOT / settings.cache_dir / "budget_local.sqlite",
+    )
+
+
+def build_local_llm(settings: Settings, local_budget: BudgetGuard) -> CachedLLM:
+    """Ollama stack charged to `local_budget` only."""
+    return build_llm(settings.model_copy(update={"llm_backend": "ollama"}), local_budget)
+
+
+def build_gemini_llm(settings: Settings, gemini_budget: BudgetGuard) -> CachedLLM:
+    """Gemini stack charged to `gemini_budget` only. CUAD and public text only."""
+    return build_llm(settings.model_copy(update={"llm_backend": "gemini"}), gemini_budget)
+
+
+def build_replay_llm(settings: Settings, budget: BudgetGuard) -> CachedLLM:
+    """Cache only: a miss raises CacheMissError and nothing is charged."""
+    return CachedLLM(LLMCache(ROOT / settings.cache_dir / "llm"), budget)

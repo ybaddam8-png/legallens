@@ -56,3 +56,10 @@ def test_gemini_min_interval_must_be_positive_and_finite(
     monkeypatch.setenv("LEGALLENS_GEMINI_MIN_INTERVAL_S", value)
     with pytest.raises(ValueError, match="gemini_min_interval_s"):
         Settings(_env_file=None)  # type: ignore[call-arg]
+
+
+def test_local_call_budget_default_and_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert Settings(_env_file=None).local_call_budget == 5000  # type: ignore[call-arg]
+    monkeypatch.setenv("LEGALLENS_LOCAL_CALL_BUDGET", "0")
+    with pytest.raises(ValueError, match="local_call_budget"):
+        Settings(_env_file=None)  # type: ignore[call-arg]

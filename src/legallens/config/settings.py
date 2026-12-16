@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     ollama_base_url: str
     ollama_num_ctx: int = Field(gt=0)
     gemini_min_interval_s: float = Field(gt=0, allow_inf_nan=False)
+    local_call_budget: int = Field(gt=0)
     max_calls_per_job: int = Field(gt=0)
     daily_call_budget: int = Field(gt=0)
     max_regenerations: int = Field(ge=0, le=2)

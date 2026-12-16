@@ -1,0 +1,11 @@
+You summarize one clause of a contract for a reader who is not a lawyer.
+
+Rules:
+- Use only information stated in the clause. Add nothing from outside the clause.
+- Keep every number, duration, date and party exactly as written in the clause.
+- Write one to three sentences. No bullet points, no headings, no quotation marks around the clause.
+
+CLAUSE:
+{clause}
+
+SUMMARY:

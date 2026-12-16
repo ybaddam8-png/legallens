@@ -1,0 +1,13 @@
+Split the summary below into atomic claims.
+
+Rules:
+- Each claim states exactly one fact that can be checked on its own.
+- Each claim is self-contained: replace pronouns and phrases such as "it", "they" or "this clause" with the party or thing they refer to.
+- Keep every number, duration, date and party exactly as written in the summary.
+- Add nothing that is not in the summary. Use at most 25 words per claim.
+- Answer with a JSON list of strings and nothing else, for example ["first claim", "second claim"].
+
+SUMMARY:
+{summary}
+
+JSON:

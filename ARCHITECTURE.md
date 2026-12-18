@@ -165,6 +165,23 @@ Dev (tuning set, 273 scored): unsupported precision 0.520, recall 0.512, accurac
 
 Result is weak: eval unsupported precision 0.284, recall 0.658; reported as measured; thresholds frozen, no re-tune.
 
+## V2 verifier screening (dev only)
+This is a negative result: no V2 candidate reached the pre-registered bar, so V2 was not run on eval and the verifier stays V1.
+
+- Pre-registration: `docs/v2_preregistration.md` (commit b31398d) and its addendum (commit 4337981), both written before any V2 model scored a claim. Selection rule: highest dev AUC-PR for "unsupported", ties to the smaller model. Go/no-go bar: selected model needs dev AUC-ROC >= 0.70 (a judgment call, not derived).
+- Data: `data/gold/claims_dev.jsonl` only, n=273 scored, base rate of "unsupported" 0.458. Eval and CUAD test were not read.
+- V1 dev diagnostic (`scripts/diagnose_verifier_dev.py`, DeBERTa-v3-base-mnli-fever-anli): AUC-ROC 0.588 / AUC-PR 0.564 for score 1-e; 0.555 / 0.502 for score k.
+- V2 candidates (`scripts/diagnose_verifier_v2_dev.py`, MiniCheck commit `b58b9fa69acbd1015ec970fa65dd752413a053d2`, unsupported score = 1 - P(supported), max over MiniCheck's native chunks):
+
+| model | revision | AUC-ROC | AUC-PR | p@r0.3 | p@r0.5 | p@r0.7 | p@r0.9 |
+|---|---|---|---|---|---|---|---|
+| lytang/MiniCheck-Flan-T5-Large | `96eafd01cee2d16cf81aaa2fb226b14f422a37b3` | 0.685 | 0.664 | 0.870 | 0.624 | 0.545 | 0.521 |
+| lytang/MiniCheck-DeBERTa-v3-Large | `2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb` | 0.633 | 0.623 | 0.679 | 0.589 | 0.537 | 0.470 |
+
+- Selection: Flan-T5-Large (higher dev AUC-PR, 0.664 vs 0.623).
+- Bar: Flan-T5-Large dev AUC-ROC 0.685 < 0.70. Bar not met; per the pre-registration, no V2 eval run and no V2 ablation. The report presents V1 plus this negative result.
+- PENDING: T5 weight-tying check. transformers printed a weight-tying warning when loading MiniCheck-Flan-T5-Large; not yet confirmed whether the loaded weights match the checkpoint, so the Flan-T5 numbers above carry that caveat.
+
 ## Regeneration ablation result (F9)
 - Run once, replay only, thresholds frozen, no re-run. `python -m legallens.evaluation.run --suite regen --replay --annotator yashwanth`; no LLM or network calls (local NLI only, offline).
 - `results/` is gitignored; the table below is copied from `results/regen_eval.md`.

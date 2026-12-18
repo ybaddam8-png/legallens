@@ -180,7 +180,7 @@ This is a negative result: no V2 candidate reached the pre-registered bar. Flan-
 
 - Selection: Flan-T5-Large (higher dev AUC-PR, 0.664 vs 0.623).
 - Bar: Flan-T5-Large dev AUC-ROC 0.685 < 0.70. Bar not met; the pre-registration said no V2 eval run and no V2 ablation. Deviation (addendum 2, decided after the dev numbers and with V1's eval result known): one exploratory eval run, below.
-- PENDING: T5 weight-tying check. transformers printed a weight-tying warning when loading MiniCheck-Flan-T5-Large; not yet confirmed whether the loaded weights match the checkpoint, so the Flan-T5 numbers above carry that caveat.
+- T5 weight-tying check: transformers printed a weight-tying warning when loading MiniCheck-Flan-T5-Large. Investigated read-only: config, checkpoint tensors and the transformers 5.18 tying logic indicate the checkpoint's own lm_head is used and no output scaling applies, matching the authors' setup; the 4.34 source was not read and in-memory weights were not compared, so this is indirect evidence only. No change to scores.
 
 ### V2 exploratory eval result
 - Status: EXPLORATORY, not a pre-registered success (bar not met). Run once: `scripts/eval_v2_verifier.py`, offline, fp32, batch size 1. Outputs `results/verify_v2_eval.{md,csv,lock}` (gitignored, local-only); the numbers below are copied from `results/verify_v2_eval.md`.

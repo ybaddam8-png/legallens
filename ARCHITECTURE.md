@@ -165,8 +165,8 @@ Dev (tuning set, 273 scored): unsupported precision 0.520, recall 0.512, accurac
 
 Result is weak: eval unsupported precision 0.284, recall 0.658; reported as measured; thresholds frozen, no re-tune.
 
-## V2 verifier screening (dev only)
-This is a negative result: no V2 candidate reached the pre-registered bar, so V2 was not run on eval and the verifier stays V1.
+## V2 verifier screening and exploratory eval
+This is a negative result: no V2 candidate reached the pre-registered bar. Flan-T5-Large was then run on eval once as an exploratory result (deviation, `docs/v2_preregistration.md` addendum 2); it did not beat V1, and the verifier stays V1.
 
 - Pre-registration: `docs/v2_preregistration.md` (commit b31398d) and its addendum (commit 4337981), both written before any V2 model scored a claim. Selection rule: highest dev AUC-PR for "unsupported", ties to the smaller model. Go/no-go bar: selected model needs dev AUC-ROC >= 0.70 (a judgment call, not derived).
 - Data: `data/gold/claims_dev.jsonl` only, n=273 scored, base rate of "unsupported" 0.458. Eval and CUAD test were not read.
@@ -179,8 +179,35 @@ This is a negative result: no V2 candidate reached the pre-registered bar, so V2
 | lytang/MiniCheck-DeBERTa-v3-Large | `2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb` | 0.633 | 0.623 | 0.679 | 0.589 | 0.537 | 0.470 |
 
 - Selection: Flan-T5-Large (higher dev AUC-PR, 0.664 vs 0.623).
-- Bar: Flan-T5-Large dev AUC-ROC 0.685 < 0.70. Bar not met; per the pre-registration, no V2 eval run and no V2 ablation. The report presents V1 plus this negative result.
+- Bar: Flan-T5-Large dev AUC-ROC 0.685 < 0.70. Bar not met; the pre-registration said no V2 eval run and no V2 ablation. Deviation (addendum 2, decided after the dev numbers and with V1's eval result known): one exploratory eval run, below.
 - PENDING: T5 weight-tying check. transformers printed a weight-tying warning when loading MiniCheck-Flan-T5-Large; not yet confirmed whether the loaded weights match the checkpoint, so the Flan-T5 numbers above carry that caveat.
+
+### V2 exploratory eval result
+- Status: EXPLORATORY, not a pre-registered success (bar not met). Run once: `scripts/eval_v2_verifier.py`, offline, fp32, batch size 1. Outputs `results/verify_v2_eval.{md,csv,lock}` (gitignored, local-only); the numbers below are copied from `results/verify_v2_eval.md`.
+- sha256: results/verify_v2_eval.md `4cfe3b3d58879c7fbcccf7c9b11d132e33a3c3981a566c1cc27fe4f293ba1a23`; results/verify_v2_eval.csv `448053c93eeb20bf21682f282f86f73e9ec385fd1fb1b887aa259a173abb654e`.
+- Threshold: unsupported iff 1 - P(supported) >= 0.02133011817932129, chosen on dev to maximise unsupported F1 (`scripts/tune_v2_threshold.py`), written before eval was read to `configs/verifier_v2_thresholds.json` (sha256 `119c094c89f789ca54512af9778aa2771563be3ca1b1022c5d27dc2288d6f06e`). No abstain.
+- Eval n=159, skip=0, abstain=0. Base rate of "unsupported" on eval: 38/159 = 0.239. 95% percentile bootstrap CI, 1000 resamples, seed 42, resampled by clause (32 clauses), same method as V1:
+
+| metric | V2 point | V2 95% CI | V1 point | V1 95% CI |
+|---|---|---|---|---|
+| accuracy | 0.358 | [0.272, 0.444] | 0.522 | [0.417, 0.627] |
+| unsupported precision | 0.238 | [0.154, 0.333] | 0.284 | [0.190, 0.392] |
+| unsupported recall | 0.763 | [0.566, 0.956] | 0.658 | [0.452, 0.846] |
+| unsupported F1 | 0.362 | [0.248, 0.474] | 0.397 | [0.276, 0.511] |
+
+V2 confusion (rows gold, cols predicted):
+
+| gold | supported | unsupported | abstain |
+|---|---|---|---|
+| supported | 28 | 93 | 0 |
+| unsupported | 9 | 29 | 0 |
+
+- V2 flags 93 of 121 gold-supported claims as unsupported (V1: 63 of 121).
+- AUC-ROC of 1 - P(supported) on eval: 0.622 (supplementary, threshold-free, not pre-registered). V1 eval AUC-ROC is not available: V1 per-claim eval scores were not saved, and V1 was not re-scored.
+- Conclusion: V2 is not better than V1.
+- V2 unsupported precision equals the eval base rate (0.238 vs 0.239).
+- V1's precision CI [0.190, 0.392] also contains the base rate 0.239, so neither verifier demonstrably beats flagging at random on precision.
+- The regeneration ablation was not re-run for V2.
 
 ## Regeneration ablation result (F9)
 - Run once, replay only, thresholds frozen, no re-run. `python -m legallens.evaluation.run --suite regen --replay --annotator yashwanth`; no LLM or network calls (local NLI only, offline).

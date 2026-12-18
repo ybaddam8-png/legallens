@@ -21,7 +21,7 @@ src/legallens/
   domain/      models.py (pydantic schemas), ports.py (Protocols), errors.py
   stages/      ingest segment classify summarize claims retrieve mapping verify advise
   adapters/    gemini_client ollama_client llm_cache budget nli_hf embed_bge rerank_bge ocr_tesseract store_sqlite
-  pipeline/    run.py (analyze_contract), jobs.py, llm.py (only place a live LLM client is built)
+  pipeline/    llm.py (only place a live LLM client is built); run.py (analyze_contract) and jobs.py: designed, not built
   api/         main.py routes_v1.py schemas.py
   ui/          app.py
   evaluation/  classify summarize retrieval verify advise run
@@ -51,7 +51,7 @@ Conflict mapping cut 2026-12-18: verifier unsupported precision 0.284 on eval; f
 - domain/models.py: Clause, Claim, Verdict (supported/unsupported/abstain), Finding, Job, AnalysisResult
   (schema_version, disclaimer), LLMRequest/LLMResponse. Text fields repr=False.
 - domain/ports.py: LLMClient, NLIModel, Embedder, Reranker, OCREngine
-- pipeline/run.py: the single analyze_contract() used by API and eval
+- pipeline/run.py: the single analyze_contract() for API and eval; designed, not built (no end-to-end pipeline exists)
 - adapters/budget.py: BudgetGuard (per-job + daily call ceilings, SQLite); adapters/llm_cache.py: LLMCache + CachedLLM,
   key sha256 of canonical JSON {prompt, model, params}; no inner client = replay-only
 - stages/verify/: windows, verifier (max entailment/contradiction over evidence windows), tuning, metrics; regeneration loop in stages/regenerate/ (below). Thresholds are NOT in config: only configs/verifier_thresholds.json, written once by scripts/tune_verifier.py from the dev claims file; the verifier refuses to run without it
@@ -264,5 +264,6 @@ clauses=32 regenerated=27 partially_verified=23 retries_used=52
 
 ## Known data limitations
 - **Mid-sentence clauses.** 18 of 92 distinct pool clauses (85 of 433 claim rows) start mid-sentence; 11 clauses (62 claim rows) start with "(", CUAD list items without their lead-in sentence. Counted by a first-character heuristic (first non-space character is not an uppercase letter or digit), so the numbers are approximate and also catch a few quote, bracket and dash openers. The pool is frozen and unchanged; this is reported as a limitation, not a defect to repair.
+- **Copy-check failures.** 16 of 433 claims carry `copy_check: "fail"` (the summary states a number or duration the clause does not; `check_copy` in stages/summarize/summary.py); flagged, not dropped, all 433 were labeled (claim pool sha256 `cc4c957d52efed48268c8f5048135ebc12b1f087c5eaecdee123f793118c9609`).
 - **claims_labels_yashwanth.jsonl provenance.** Per Yashwanth's statement on 2026-12-18, all 433 rows (432 non-skip, 1 skip) in claims_labels_yashwanth.jsonl were written by him. Earlier provenance records (data/gold/eval_provenance_claude_code.json and the earlier PROVENANCE line) said Claude Code wrote the 159 eval rows and dev rows 58-274; they are superseded by this statement and kept for history. Gold is exported with `scripts/export_split_claims.py --primary yashwanth` (reads `claims_labels_yashwanth.jsonl`, no annotator merging). `scripts/tune_verifier.py` has no `--primary`; it reads the exported `claims_dev.jsonl`.
 - **Kappa.** The audit file `data/gold/eval_kappa_human_audit_22.jsonl` (annotator `yashwanth_blind_audit`, 22 rows) is Yashwanth's own blind re-label, so agreement with the main file is intra-annotator (self-consistency), not inter-annotator. No figure is cited until it is computed with the repo's kappa utility.

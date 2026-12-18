@@ -1,6 +1,6 @@
 # 10. Conclusion and future work
 
-<!-- HOLD: the verifier and regeneration sentences depend on chapters 07/08 (V2 verifier decision pending). Future-work items come only from ARCH § Deferred, ARCH § Classifier validation result and TODO.md. -->
+<!-- Future-work items come only from ARCH § Deferred, ARCH § Classifier validation result and TODO.md. -->
 
 ## 10.1 Conclusion
 
@@ -10,12 +10,12 @@ What the evaluations show:
 
 - Retrieval over the small regulatory corpus works well: headline Recall@5 is 0.925, against 0.165 for chance.
 - The legal-bert classifier beats DeBERTa-v3 on validation but barely beats TF-IDF, and has no test score.
-- The NLI verifier, used as a claim checker, misses its target: eval precision for "unsupported" is 0.284.
-- Regeneration guided by the verifier did not lower the rate of unsupported claims; all intervals include zero.
+- The NLI verifier, used as a claim checker, misses its target: eval precision for "unsupported" is 0.284, and it flags 63 of 121 supported claims. A second verifier (MiniCheck-Flan-T5-Large) missed its pre-registered dev bar; its exploratory eval precision is 0.238, against a base rate of 0.239. Neither verifier demonstrably beats flagging at random on precision.
+- Regeneration guided by the verifier gave no measurable reduction in the rate of unsupported claims; all paired intervals include zero.
 
 The main result is therefore negative. With this verifier, claim-level NLI checking does not yet make generated clause summaries more faithful.
 
-<!-- src: Chapters 5, 6, 9; ARCH § Verifier evaluation result (F8), § Regeneration ablation result (F9) -->
+<!-- src: Chapters 5, 6, 7, 8, 9; ARCH § Verifier evaluation result (F8), § V2 verifier screening and exploratory eval, § Regeneration ablation result (F9) -->
 
 ## 10.2 Future work
 

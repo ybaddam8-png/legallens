@@ -11,3 +11,5 @@ Eval: V2 is run on eval once. V1 and V2 are both reported.
 Ablation: re-run only if V2 passes the bar. Needs new live LLM calls and new hand labels.
 Hard stop: 22 Dec 2026. After that the report goes out with whatever exists.
 No LLM-as-judge. No re-tuning of V1.
+
+Addendum (before any V2 scoring): V2 scores use MiniCheck's native chunking on the whole clause (500 words for Flan-T5, 400 tokens for DeBERTa), claims are not split into sentences, and the unsupported score is 1 - P(supported), the maximum over chunks. Our 214-word windows are not used. punkt_tab and punkt are the only NLTK data downloaded; punkt is downloaded only to satisfy minicheck's import-time check and is not used for splitting.

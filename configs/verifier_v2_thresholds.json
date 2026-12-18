@@ -1,0 +1,33 @@
+{
+ "rule": "predict unsupported iff 1 - p_supported >= threshold; threshold is the observed dev score that maximises dev F1 of unsupported; ties go to the higher threshold; no abstain",
+ "score": "1 - p_supported",
+ "threshold": 0.02133011817932129,
+ "model": "lytang/MiniCheck-Flan-T5-Large",
+ "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+ "minicheck_commit": "b58b9fa69acbd1015ec970fa65dd752413a053d2",
+ "scores_csv": {
+  "path": "results/verifier_v2_dev_flan-t5-large.csv",
+  "sha256": "62e05229c69ceb00e32a186b739f5cd897c10119040135697ca9f4a787990ebc"
+ },
+ "dev_claims_sha256": "01648e6b104f5b9196a50be9fcf2cf82cb87b0cac1f03a0f36057c9c8b5248e8",
+ "n": 273,
+ "n_unsupported": 125,
+ "dev_metrics": {
+  "precision_unsupported": 0.5205479452054794,
+  "recall_unsupported": 0.912,
+  "f1_unsupported": 0.6627906976744186,
+  "accuracy": 0.575091575091575,
+  "confusion": {
+   "supported": {
+    "supported": 43,
+    "unsupported": 105,
+    "abstain": 0
+   },
+   "unsupported": {
+    "supported": 11,
+    "unsupported": 114,
+    "abstain": 0
+   }
+  }
+ }
+}

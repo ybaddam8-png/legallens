@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
@@ -135,3 +136,50 @@ def test_agreement_drops_skips_and_counts_them() -> None:
     r = gc.agreement(a, b)
     assert (r.n_both, r.n_skip, r.n_used) == (4, 1, 3)
     assert r.kappa == pytest.approx(0.4)
+
+
+def boot_rows() -> tuple[list[str], list[str], list[str]]:
+    golds = ["unsupported", "unsupported", "supported", "supported"] * 5
+    preds = ["unsupported", "abstain", "supported", "unsupported"] * 5
+    return golds, preds, [f"c{i // 2}" for i in range(20)]
+
+
+def test_bootstrap_ci_is_seeded_clause_level_and_matches_point_estimate() -> None:
+    golds, preds, keys = boot_rows()
+    ci = ev.bootstrap_ci(golds, preds, keys)
+    assert ci == ev.bootstrap_ci(golds, preds, keys)
+    assert set(ci) == set(ev.METRICS)
+    assert ci["precision"].low <= 0.5 <= ci["precision"].high  # point precision 5/10
+    assert ci["recall"].low <= 0.5 <= ci["recall"].high  # point recall 5/10
+    assert ci["accuracy"].low <= 0.5 <= ci["accuracy"].high
+    assert all(c.low <= c.high for c in ci.values())
+
+
+def test_bootstrap_known_answer_when_every_clause_is_identical() -> None:
+    golds = ["unsupported", "supported"] * 4
+    preds = ["unsupported", "supported"] * 4
+    ci = ev.bootstrap_ci(golds, preds, [f"c{i // 2}" for i in range(8)])
+    assert all((c.low, c.high, c.n_undefined) == (1.0, 1.0, 0) for c in ci.values())
+
+
+def test_bootstrap_counts_resamples_without_predicted_unsupported() -> None:
+    # one clause of two has the only predicted unsupported: ~1/4 of resamples miss it
+    golds = ["unsupported", "supported", "unsupported", "supported"]
+    preds = ["unsupported", "supported", "supported", "supported"]
+    ci = ev.bootstrap_ci(golds, preds, ["a", "a", "b", "b"])
+    assert 150 < ci["precision"].n_undefined < 350
+    assert ci["f1"].n_undefined >= ci["precision"].n_undefined
+    assert ci["accuracy"].n_undefined == 0
+    assert not np.isnan(ci["precision"].low)
+
+
+def test_evaluate_ci_leaves_point_estimates_unchanged(tmp_path: Path) -> None:
+    cfg = tuned(tmp_path)[2]
+    rep = ev.evaluate(rows("x"), fake_scorer, cfg)
+    assert rep.ci is not None and rep.n_clauses == 1 and rep.n == 8
+    scored = ev.score_rows(rows("x"), fake_scorer, cfg.window_words)
+    golds = [x.gold for x in scored]
+    preds = [str(ev.decide(x.entail, x.contra, cfg.thresholds)) for x in scored]
+    assert rep.accuracy == ev.metrics.accuracy(golds, preds)
+    assert rep.prf == ev.metrics.unsupported_prf(golds, preds)
+    assert "95% percentile bootstrap CI" in ev.format_report(rep)

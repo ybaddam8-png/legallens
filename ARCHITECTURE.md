@@ -124,6 +124,30 @@ Dev (tuning set, 273 scored): unsupported precision 0.520, recall 0.512, accurac
 
 Result is weak: eval unsupported precision 0.284, recall 0.658; reported as measured; thresholds frozen, no re-tune.
 
+## Regeneration ablation result (F9)
+- Run once, replay only, thresholds frozen, no re-run. `python -m legallens.evaluation.run --suite regen --replay --annotator yashwanth`; no LLM or network calls (local NLI only, offline).
+- `results/` is gitignored; the table below is copied from `results/regen_eval.md`.
+- sha256: results/regen_eval.md `e4075a717eaebe8dad701ca0d7d6b0e4d11a7726912455c636af4d79603108cc`; results/regen_eval.csv `c9481f9707e7f55d4746ee4258059869fb5f5d1e1ee000a3328c50f65d30816a`.
+- Frozen inputs (sha256, last commit): claim_pool.jsonl `cc4c957d52efed48268c8f5048135ebc12b1f087c5eaecdee123f793118c9609` (82382c4); claims_labels_yashwanth.jsonl `287a7819ff1b17bbb6f4bfe284f2bfe2d667b1fa9eed1648c0458f713dc2eb0b` (47167e5); regen_pool.jsonl `defb715fe7747a20e9fa04f5b544ea40b5fea724d51b1068a96e312015b41633` (a2749b5); regen_pool_labels_yashwanth.jsonl `7053a3a45bc8f47d53c046a07aecff004aa7974f5a8422892873485d3940bcab` (6726e8c).
+
+clauses=32 regenerated=27 partially_verified=23 retries_used=52
+
+| view | arm | clauses | displayed | scored | unsupported | rate | ci_low | ci_high | removed | retained_vs_round0 | supported_lost | empty_clauses | diff_vs_no_verifier | diff_low | diff_high | dropped_resamples |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all_clauses | no_verifier | 32 | 159 | 159 | 38 | 0.239 | 0.164 | 0.319 | 0 | 1.000 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0 |
+| all_clauses | flag_only_all | 32 | 159 | 159 | 38 | 0.239 | 0.164 | 0.319 | 0 | 1.000 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0 |
+| all_clauses | flag_only_supported_shown | 32 | 71 | 71 | 13 | 0.183 | 0.071 | 0.319 | 0 | 0.447 | 63 | 6 | -0.056 | -0.143 | 0.036 | 0 |
+| all_clauses | flag_only_flagged | 32 | 88 | 88 | 25 | 0.284 | 0.173 | 0.384 | 0 | 0.553 | 58 | 5 | 0.045 | -0.028 | 0.120 | 0 |
+| all_clauses | regenerate | 32 | 75 | 75 | 21 | 0.280 | 0.143 | 0.448 | 79 | 0.472 | 67 | 8 | 0.041 | -0.071 | 0.190 | 0 |
+| regenerated_clauses_only | no_verifier | 27 | 140 | 140 | 33 | 0.236 | 0.158 | 0.317 | 0 | 1.000 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0 |
+| regenerated_clauses_only | flag_only_all | 27 | 140 | 140 | 33 | 0.236 | 0.158 | 0.317 | 0 | 1.000 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0 |
+| regenerated_clauses_only | flag_only_supported_shown | 27 | 52 | 52 | 8 | 0.154 | 0.055 | 0.279 | 0 | 0.371 | 63 | 6 | -0.082 | -0.173 | 0.027 | 0 |
+| regenerated_clauses_only | flag_only_flagged | 27 | 88 | 88 | 25 | 0.284 | 0.185 | 0.390 | 0 | 0.629 | 44 | 0 | 0.048 | -0.014 | 0.111 | 0 |
+| regenerated_clauses_only | regenerate | 27 | 56 | 56 | 16 | 0.286 | 0.133 | 0.492 | 79 | 0.400 | 67 | 8 | 0.050 | -0.086 | 0.239 | 0 |
+
+- Round 0 (no_verifier): 38 of 159 = 0.239 human-unsupported. Eval labels contain 0 skips (counted from the label files, not printed by the suite).
+- As measured: regenerate rate 0.280 [0.143, 0.448] vs no_verifier 0.239 [0.164, 0.319], paired difference +0.041 [-0.071, 0.190]; regenerate shows 75 of 159 claims, removes 79 and leaves 8 clauses empty. All paired-difference 95% CIs include zero; no resamples were dropped.
+
 ## Retrieval evaluation (F12)
 - Index text: `stages/retrieve/text.py: indexed_chunks(chunks, headings)` is the only place that builds "heading + text"; BM25, the dense index and the reranker passage all read its output (setting `retrieval_index_headings`, default true). Chunk ids never change. `scripts/build_regs_index.py --variant headings|text_only|both` writes `regs_index_dir/headings/` and `regs_index_dir/text_only/`; each manifest records the corpus hash, the indexed-text hash, the model revisions and the file hashes, and the eval refuses a stale one. The older root index in cache/regs/ is text-only, unused by the eval, and still read by retrieve_demo and diagnose_retrieval.
 - Arms: bm25_only, dense_only, hybrid (RRF, no rerank), hybrid_rerank (all on heading indexes) and hybrid_rerank_text_only (ablation, text-only indexes). The headline is hybrid_rerank with headings even if it scores worse than the ablation. The eval-only `retrieval_eval_final_k` (10) never changes the pipeline's `retrieval_final_k` (5).

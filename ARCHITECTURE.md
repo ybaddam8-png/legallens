@@ -156,6 +156,65 @@ clauses=32 regenerated=27 partially_verified=23 retries_used=52
 - Statistics: 95% percentile bootstrap over queries, 1000 resamples, seed 42 (`random_seed`), n printed. The same resample indices are used for every arm and metric, and for the paired difference (headline arm minus each other arm) of headline Recall@5 and MRR, with its 95% CI. Output: results/retrieval_eval.csv and .md (kind = arm | paired_diff).
 - Run: `python -m legallens.evaluation.run --suite retrieval --gold data/gold/retrieval_queries.jsonl`; it stops on a missing or invalid gold file, a stale corpus hash, or a stale index. The corpus has 35 chunks in 30 sections, so Recall@10 is near its ceiling and CIs are wide for small n.
 
+## Retrieval evaluation result (F12)
+- Run once, no re-run. `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m legallens.evaluation.run --suite retrieval --gold data/gold/retrieval_queries.jsonl`; local models only, no LLM or network calls. n=60 (smoke_only skipped: 0); bootstrap 1000 resamples, seed 42, 95% percentile CI, same resamples for every row.
+- Headline arm: hybrid_rerank on heading-prefixed indexes, pre-registered before any number existed and independent of the scores. Headline metric: R@5_headline on the pipeline's own final_k=5 chunks.
+- `results/` is gitignored; the tables below are copied from `results/retrieval_eval.md`.
+- sha256: results/retrieval_eval.md `36ba9333636fcddd5b1fdb16a9a0a2a01b8edf3a13f9024ff63a3d6276a9c81b`; results/retrieval_eval.csv `82ee106ab6fb0a2856176a61d6d25a0ae99c5e68bff78dc230a5fd3623c22d36`.
+- Frozen inputs: data/gold/retrieval_queries.jsonl `a2c51a2a6a5622f12cd3f5ca9209f7834ec503819abbcad5e11ff2f156ff299b` (pinned in 05c2f20); corpus data/regs/chunks.jsonl `7f6e5452d5ad4d234b6a62c88d7993a60cacf7aecdd87d8fbe114e4c36427795`.
+
+### Arms (headline arm first)
+
+| arm | metric | n | mean | 95% CI |
+|---|---|---|---|---|
+| hybrid_rerank | R@5_headline | 60 | 0.925 | [0.867, 0.975] |
+| hybrid_rerank | R@5_top10_secondary | 60 | 0.925 | [0.867, 0.975] |
+| hybrid_rerank | MRR | 60 | 0.954 | [0.901, 0.992] |
+| hybrid_rerank | R@1 | 60 | 0.750 | [0.667, 0.825] |
+| hybrid_rerank | R@3 | 60 | 0.883 | [0.817, 0.942] |
+| hybrid_rerank | R@10 | 60 | 0.958 | [0.925, 0.992] |
+| hybrid | R@5_headline | 60 | 0.917 | [0.850, 0.975] |
+| hybrid | R@5_top10_secondary | 60 | 0.917 | [0.850, 0.975] |
+| hybrid | MRR | 60 | 0.906 | [0.833, 0.964] |
+| hybrid | R@1 | 60 | 0.692 | [0.600, 0.783] |
+| hybrid | R@3 | 60 | 0.850 | [0.775, 0.917] |
+| hybrid | R@10 | 60 | 0.933 | [0.867, 0.983] |
+| dense_only | R@5_headline | 60 | 0.917 | [0.850, 0.967] |
+| dense_only | R@5_top10_secondary | 60 | 0.917 | [0.850, 0.967] |
+| dense_only | MRR | 60 | 0.915 | [0.846, 0.969] |
+| dense_only | R@1 | 60 | 0.700 | [0.608, 0.783] |
+| dense_only | R@3 | 60 | 0.875 | [0.800, 0.933] |
+| dense_only | R@10 | 60 | 0.933 | [0.875, 0.983] |
+| bm25_only | R@5_headline | 60 | 0.850 | [0.758, 0.925] |
+| bm25_only | R@5_top10_secondary | 60 | 0.850 | [0.758, 0.925] |
+| bm25_only | MRR | 60 | 0.844 | [0.756, 0.922] |
+| bm25_only | R@1 | 60 | 0.625 | [0.517, 0.725] |
+| bm25_only | R@3 | 60 | 0.817 | [0.733, 0.892] |
+| bm25_only | R@10 | 60 | 0.900 | [0.817, 0.958] |
+| hybrid_rerank_text_only | R@5_headline | 60 | 0.908 | [0.850, 0.958] |
+| hybrid_rerank_text_only | R@5_top10_secondary | 60 | 0.908 | [0.850, 0.958] |
+| hybrid_rerank_text_only | MRR | 60 | 0.907 | [0.843, 0.958] |
+| hybrid_rerank_text_only | R@1 | 60 | 0.675 | [0.575, 0.758] |
+| hybrid_rerank_text_only | R@3 | 60 | 0.825 | [0.742, 0.900] |
+| hybrid_rerank_text_only | R@10 | 60 | 0.958 | [0.925, 0.992] |
+
+### Paired difference, headline arm minus each other arm
+
+| arm | vs | metric | n | diff | 95% CI |
+|---|---|---|---|---|---|
+| hybrid_rerank | hybrid | R@5_headline | 60 | +0.008 | [-0.067, 0.092] |
+| hybrid_rerank | hybrid | MRR | 60 | +0.049 | [0.006, 0.104] |
+| hybrid_rerank | dense_only | R@5_headline | 60 | +0.008 | [-0.067, 0.083] |
+| hybrid_rerank | dense_only | MRR | 60 | +0.039 | [0.001, 0.083] |
+| hybrid_rerank | bm25_only | R@5_headline | 60 | +0.075 | [-0.009, 0.175] |
+| hybrid_rerank | bm25_only | MRR | 60 | +0.110 | [0.047, 0.185] |
+| hybrid_rerank | hybrid_rerank_text_only | R@5_headline | 60 | +0.017 | [0.000, 0.042] |
+| hybrid_rerank | hybrid_rerank_text_only | MRR | 60 | +0.048 | [-0.004, 0.105] |
+
+- Chance baseline (descriptive context, not a pre-registered arm): expected R@5_headline of a uniformly random ranking of the 35 chunks, top 5 = 0.165 (0.1649). Formula: p(s) = 1 - C(35 - m_s, 5) / C(35, 5) is the chance that at least one of the m_s chunks of section s is in the top 5 (m_s = 1, 2, 3 gives 0.1429, 0.2689, 0.3797; 27 sections have 1 chunk, 1 has 2, 2 have 3); E[R@5_headline] = (1/60) * sum over queries q of (1/|G_q|) * sum over s in G_q of p(s), by linearity of expectation (38 queries have 1 gold section, 22 have 2). Computed analytically from data/regs/chunks.jsonl and the relevant_sections field only; no retriever, models or query text. No chance baseline was computed for MRR.
+- As measured: hybrid_rerank has the highest point estimate on every metric except R@10, where it ties with hybrid_rerank_text_only at 0.958. On R@5_headline, three of four paired CIs include 0; the text_only CI is [0.000, 0.042]. MRR paired CIs exclude 0 vs bm25_only, hybrid and dense_only.
+- Limitations: n=60; queries written by the system's author; the 4 burned smoke queries were not checked for overlap with the gold file; gold is section-level, not chunk- or span-level; small corpus (35 chunks, 30 sections).
+
 ## Regeneration loop and ablation (F9)
 - stages/regenerate/loop.py: `run_clause(clause, round0, Fns(generate, decompose, verify), max_retries)`; domain imports only. Round 0 is the frozen pool, never regenerated. A retry runs only while the last valid round has an unsupported claim; abstain never triggers one (kept, flagged). Generator gets clause + previous summary + failing claims (configs/prompts/regenerate_v1.txt, sha256 stored on new rows); decomposer gets the summary only. An empty or claimless retry is spent. Shown = last valid round minus unsupported (round 0 minus unsupported if none valid); partially_verified when claims were dropped.
 - pipeline/regenerate.py wires it to the pool's Steps (same local model, same decomposer, CachedLLM, separate guards). Max live calls for a full run: 32 eval clauses x 2 retries x 2 = 128 (64 local, 64 Gemini); replay and tests: 0.

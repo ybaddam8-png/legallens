@@ -13,3 +13,7 @@ Hard stop: 22 Dec 2026. After that the report goes out with whatever exists.
 No LLM-as-judge. No re-tuning of V1.
 
 Addendum (before any V2 scoring): V2 scores use MiniCheck's native chunking on the whole clause (500 words for Flan-T5, 400 tokens for DeBERTa), claims are not split into sentences, and the unsupported score is 1 - P(supported), the maximum over chunks. Our 214-word windows are not used. punkt_tab and punkt are the only NLTK data downloaded; punkt is downloaded only to satisfy minicheck's import-time check and is not used for splitting.
+
+## Addendum 2 (2026-12-18, before any V2 eval run): deviation
+Result of dev screening: MiniCheck-Flan-T5-Large selected (dev AUC-PR 0.664); dev AUC-ROC 0.685 did NOT meet the pre-registered bar of 0.70.
+Deviation, decided after seeing the dev numbers and with V1's eval result already known: Flan-T5 is evaluated on eval ONCE, as an exploratory result, not as a pre-registered success. Threshold: one threshold chosen on dev to maximise F1 of "unsupported", written to its own config before eval is read. No abstain. V1 and V2 are reported side by side with clause-level bootstrap CIs. DeBERTa is not run on eval. The regeneration ablation is not re-run unless the eval result is clearly better than V1 (decided then, and recorded).

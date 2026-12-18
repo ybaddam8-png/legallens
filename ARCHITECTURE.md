@@ -72,6 +72,47 @@ data/splits/cuad_split.json is the only split: 80/10/10 by contract (id = CUAD t
 - Kaggle fine-tuning: `scripts/export_kaggle_data.py` writes data/kaggle/ (gitignored: train downsampled 3:1, val natural, MANIFEST.txt with sha256) and `scripts/train_classifier.py` (self-contained, no legallens imports; hashes train/val/categories directly, never reads MANIFEST.txt) trains and writes only val probabilities (val_probs_epoch{n}.npy per epoch as computed, val_probs.npy = best epoch by the micro-F1@0.5 progress signal, both before run.json) plus run.json (per-epoch loss and signal, chosen epoch, resolved Hub sha, `reconstructed: false`). Thresholds and metrics are computed locally by `scripts/eval_val_probs.py` (`--all-epochs` also prints macro/micro-F1 per epoch file: learning-curve figure only, the reported epoch stays the best-by-progress-signal one); the test split is untouched until the final report.
 - Baseline: scripts/baseline_tfidf.py (TF-IDF + per-class logistic regression, thresholds tuned on val for classes with >= 5 val positives), results/baseline_val.csv.
 
+## Classifier validation result
+- Val only. Thresholds were tuned on the same val split they are scored on, so every number below is optimistic. The classifier has no held-out test score: decision 2026-12-18, val-only, no retrain. The CUAD test split was not read or scored.
+- Val: 3425 clauses, 41 classes. Macro-F1 is reported over the 40 classes with >= 1 val positive (headline) and over the 33 tuned classes (>= 5 val positives); micro-F1 over all classes.
+- `results/` is gitignored; the CSV and val_probs files below are local only, identified by sha256.
+
+| model | run (epoch) | macro-F1 (>= 1 val pos, 40) | macro-F1 (tuned, 33) | micro-F1 | check |
+|---|---|---|---|---|---|
+| legal-bert-base-uncased | legalbert (epoch 5) | 0.607 | 0.697 | 0.680 | recomputed, byte-identical to CSV |
+| deberta-v3-base | deberta2 (epoch 5) | 0.530 | 0.629 | 0.620 | recomputed, byte-identical to CSV |
+| TF-IDF + logistic regression | baseline | 0.579 | 0.672 | 0.689 | CSV only, not recomputed (no probs file) |
+
+"Recomputed" means `val_report` from `stages/classify/thresholds.py` was run on the val_probs file with the labels from data/processed/val.jsonl, and the rendered CSV matched the stored CSV byte for byte.
+
+Differences, legal-bert minus each other model (from unrounded values):
+
+| comparison | macro-F1 (>= 1 val pos) | macro-F1 (tuned) | micro-F1 |
+|---|---|---|---|
+| legal-bert − DeBERTa | +0.076 | +0.068 | +0.060 |
+| legal-bert − TF-IDF | +0.028 | +0.025 | −0.008 |
+
+- Decision margin of 0.03 macro-F1, set in the project handoff of 2026-12-18; not recorded in the repo before the validation results existed: legal-bert must beat each comparator by >= 0.03 macro-F1 (>= 1 val positive). Against DeBERTa it clears the margin (+0.076 macro-F1; 0.60670 − 0.53029); the micro-F1 difference is +0.060, also above 0.03, but the margin itself is defined on macro-F1 only. Against TF-IDF it does not (+0.028, below 0.03); the gain over TF-IDF is reported as small. TF-IDF has the higher micro-F1 (0.689 vs 0.680).
+- Classes with fewer than 5 val positives (threshold fixed at 0.5, not tuned), val positives in brackets: Affiliate License-Licensor (1), Most Favored Nation (3), No-Solicit Of Customers (0), Non-Disparagement (4), Price Restrictions (4), Source Code Escrow (1), Third Party Beneficiary (2), Unlimited/All-You-Can-Eat-License (1).
+
+Recorded config:
+
+| run | model revision | lr | batch | grad_accum | max_len | epochs | seed |
+|---|---|---|---|---|---|---|---|
+| legalbert | nlpaueb/legal-bert-base-uncased `15b570cbf88259610b082a167dacc190124f60f6` | 2e-05 | 8 | 4 | 512 | 5 | 42 |
+| deberta2 | microsoft/deberta-v3-base `8ccc9b6f36199bec6961081d44eb72fb3f7353f3` | 2e-05 | 8 | 4 | 512 | 5 | 42 |
+
+- deberta2 run.json also records fp16 true, max_pos_weight 50.0, warmup_ratio 0.1, best epoch 5 by the micro-F1@0.5 progress signal; its val_probs.npy has the same sha256 as val_probs_epoch5.npy.
+- **legalbert run.json was reconstructed by hand** after a MANIFEST.txt crash: hyperparameters were copied from the launch command and the best epoch (5) was inferred from the logged progress line. It records no fp16, pos_weight or warmup values and no per-epoch history.
+- legalbert8_partial never finished; epoch 6 reproduces its CSV; not reported.
+- Data sha256 (both run.json files agree). These refer to the data/kaggle/* files the models were trained on: train.jsonl `9d63284f7437c786570e3e7e1be02d98826d98422ed56d9e6c83ed05858ea090`, val.jsonl `b5cbc865f43ed981779c5bb939c42b3504117ada18a8b70dda5be48fef800967`, categories.json `43b5b939c33064ed2ccfa80a731c07d6ca9b8c65c1a4a211bca626bd7d873ca4`. data/processed/val.jsonl (used for scoring) has the same 3425 rows with identical clause ids and labels in the same order, but a different file hash (`72c7c1f506aa07639e680f04e22a57c62b103a34b46246f03dcd3cda5215eaad`) because it stores a canonical span instead of clause text.
+- Result files sha256 (gitignored, local only):
+  - results/legalbert_val.csv `a859aac012c115e5001feb602a254fe73de436516fe4123ef01a2a83cee63975`
+  - results/legalbert/val_probs.npy `1c3ece1f4b38c5bc10d7218efcd335deb525b6f5620eb1e401e456df64ecd0fc`
+  - results/deberta2_val.csv `c5f02009d5ea25ec681ee13c0ee1d4cb02560e918e17064749eaf036b89d6fe9`
+  - results/deberta2/val_probs.npy `5c1ec8c3a516f47f1193dc226b13df449ea5cc7e5a3df0b32fd698198f8794e1`
+  - results/baseline_val.csv `3882e33eaa88dfb0c1109439773ee3a71552adb3b14aa7faaed5e1e3f038406f`
+
 ## Data flow
 upload -> ingest (+OCR if no text layer) -> normalized text + char map -> segment -> classify
 -> summarize | retrieve+map | advise -> decompose into atomic claims -> NLI verify

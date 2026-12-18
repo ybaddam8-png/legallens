@@ -45,6 +45,7 @@ Gemini models are pinned to concrete names (`models/gemini-2.5-flash`, fallback 
 
 ## Priorities
 P0 core pipeline (ingest..verify). P1 advise, OCR. Cut-first if behind: advise/OCR, UI/export, extra encoders, conflict mapping.
+Conflict mapping cut 2026-12-18: verifier unsupported precision 0.284 on eval; flags would be mostly false.
 
 ## Key files
 - domain/models.py: Clause, Claim, Verdict (supported/unsupported/abstain), Finding, Job, AnalysisResult
@@ -96,6 +97,32 @@ Gemini pacing: `Pacer` in adapters/gemini_client.py enforces `gemini_min_interva
 - Windows: whole sentences packed to `window_words` (configs/verifier_window.json, from the p95 per-text wordpiece/word ratio over regs chunks + CUAD train clauses, `scripts/measure_nli_window.py`), one sentence of overlap unless overlap + next sentence exceeds the budget; a longer sentence is its own window. p95, not p99: p99 (4.33) is driven by dash-run clauses and split normal clauses; decided before any label was scored.
 - Tuning (stages/verify/tuning.py, rule id in the thresholds file): maximise precision of "unsupported" subject to recall >= 0.90 on dev; grid {0.01, 0.02, 0.05..0.95 step 0.05, 0.98, 0.99} for all three thresholds, t_low <= t_high; ties: higher t_high, fewer abstains, higher t_low, higher t_contra. Abstain is not an "unsupported" call (a gold-unsupported abstain is a recall miss). Dev is about 60 clauses and about 300 claims.
 - Gold per split: `scripts/export_split_claims.py --primary NAME` writes data/gold/claims_{dev,eval}.jsonl from the primary annotator only; other annotators count only for `scripts/cohen_kappa.py`. `--suite verify --claims PATH` refuses the dev file (content hash or any shared claim id).
+
+## Verifier evaluation result (F8)
+- Run: `python -m legallens.evaluation.run --suite verify --claims data/gold/claims_eval.jsonl`, executed once; thresholds were not changed afterwards. CI method committed before the eval run (f53dd81).
+- Thresholds (frozen, `configs/verifier_thresholds.json`, `target_met` false): t_high 0.99, t_low 0.99, t_contra 0.99.
+- sha256: claims_dev.jsonl `01648e6b104f5b9196a50be9fcf2cf82cb87b0cac1f03a0f36057c9c8b5248e8`; claims_eval.jsonl `c82240e2856ffb9ba2469f44c0587a7a75a8aa27c8cdf701eb167a6d08fd5a16`; verifier_thresholds.json `65b6475aac91ff4089cecb5685c0165bfa7feb2bf4ca844b99b98f47f687830b`; results/verify_eval.md `80db45c14d2c1a209dc8b9a4eabfe92083b1d3c1acdce973549a0ea13db3fa58`.
+- `results/verify_eval.md` is local-only (gitignored); the eval numbers below are copied from it verbatim.
+
+Eval (n=159, skip=0, abstain=0, abstain_rate=0.000). 95% percentile bootstrap CI, 1000 resamples, seed 42, resampled by clause (32 clauses):
+
+| metric | point | 95% CI | undefined resamples |
+|---|---|---|---|
+| accuracy | 0.522 | [0.417, 0.627] | 0 |
+| unsupported precision | 0.284 | [0.190, 0.392] | 0 |
+| unsupported recall | 0.658 | [0.452, 0.846] | 0 |
+| unsupported F1 | 0.397 | [0.276, 0.511] | 0 |
+
+Confusion (rows gold, cols predicted):
+
+| gold | supported | unsupported | abstain |
+|---|---|---|---|
+| supported | 58 | 63 | 0 |
+| unsupported | 13 | 25 | 0 |
+
+Dev (tuning set, 273 scored): unsupported precision 0.520, recall 0.512, accuracy 0.560, target_met false.
+
+Result is weak: eval unsupported precision 0.284, recall 0.658; reported as measured; thresholds frozen, no re-tune.
 
 ## Retrieval evaluation (F12)
 - Index text: `stages/retrieve/text.py: indexed_chunks(chunks, headings)` is the only place that builds "heading + text"; BM25, the dense index and the reranker passage all read its output (setting `retrieval_index_headings`, default true). Chunk ids never change. `scripts/build_regs_index.py --variant headings|text_only|both` writes `regs_index_dir/headings/` and `regs_index_dir/text_only/`; each manifest records the corpus hash, the indexed-text hash, the model revisions and the file hashes, and the eval refuses a stale one. The older root index in cache/regs/ is text-only, unused by the eval, and still read by retrieve_demo and diagnose_retrieval.

@@ -209,6 +209,9 @@ V2 confusion (rows gold, cols predicted):
 - V1's precision CI [0.190, 0.392] also contains the base rate 0.239, so neither verifier demonstrably beats flagging at random on precision.
 - The regeneration ablation was not re-run for V2.
 
+### V3 combiner (dev only, Addendum 3)
+Pre-registered in `docs/v2_preregistration.md` addendum 3 (commit 2c40856) before any combined score was computed, and after the V1 and V2 eval results had been seen. Run once with `scripts/diagnose_v3_combiner_dev.py`, which reads only the two dev score CSVs and `claims_dev.jsonl` (for the clause key) and refuses eval by hash and by dev-id whitelist. Logistic regression (L2, C=1.0, standardised inside each fold, no hyperparameter search) on [1-e, k, 1-p_supported], 5-fold cross-validation grouped by clause, seed 42. Dev n=273 (125 unsupported, 148 supported, 60 clauses). Out-of-fold AUC-ROC 0.597, AUC-PR 0.609, precision at recall 0.5 = 0.562 and at recall 0.7 = 0.475. Single-feature dev AUC-ROC: 0.588 (1-e), 0.555 (k), 0.685 (1-p_supported). Bar (out-of-fold AUC-ROC >= 0.70) not met: no eval run, no final model fitted, no threshold chosen. The combination did not beat T5 alone (0.597 vs 0.685).
+
 ## Regeneration ablation result (F9)
 - Run once, replay only, thresholds frozen, no re-run. `python -m legallens.evaluation.run --suite regen --replay --annotator yashwanth`; no LLM or network calls (local NLI only, offline).
 - `results/` is gitignored; the table below is copied from `results/regen_eval.md`.

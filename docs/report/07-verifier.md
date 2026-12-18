@@ -68,6 +68,13 @@ Table 7.3: V2 candidates on dev, n = 273. p@rX is the precision for "unsupported
 - **Bar.** Its dev AUC-ROC was 0.685, below the 0.70 bar. Under the pre-registration, V2 would therefore not be run on eval and the report would present V1 plus this negative result. <!-- src: ARCH § V2 verifier screening and exploratory eval -->
 - **Weight-tying caveat.** transformers printed a weight-tying warning when loading MiniCheck-Flan-T5-Large. A read-only investigation (config, checkpoint tensors and the transformers 5.18 tying logic) indicates that the checkpoint's own output layer is used and no output scaling applies, as in the authors' setup. The 4.34 source was not read and the in-memory weights were not compared, so this is indirect evidence only. No score was changed. <!-- src: ARCH § V2 verifier screening and exploratory eval -->
 
+## 7.5b Combiner attempt (V3)
+
+- **Timing.** Pre-registered (addendum 3) before any combined score was computed, but after the V1 and V2 eval results had been seen. Dev only; the eval claims were not read. <!-- src: docs/v2_preregistration.md addendum 3; ARCH § V3 combiner (dev only, Addendum 3) -->
+- **Method.** Logistic regression (L2, C = 1.0, standardised inside each fold, no hyperparameter search) on the three dev scores 1 − e, k and 1 − P(supported), with 5-fold cross-validation grouped by clause, seed 42. Dev n = 273 (125 unsupported, 60 clauses). <!-- src: ARCH § V3 combiner (dev only, Addendum 3) -->
+- **Result.** Out-of-fold AUC-ROC 0.597 and AUC-PR 0.609; precision for "unsupported" 0.562 at recall 0.5 and 0.475 at recall 0.7. Single-feature dev AUC-ROC: 0.588 (1 − e), 0.555 (k), 0.685 (1 − P(supported)). <!-- src: ARCH § V3 combiner (dev only, Addendum 3) -->
+- **Bar.** The out-of-fold AUC-ROC is below the 0.70 bar, so there was no eval run, no final model and no threshold. The combination did not beat T5 alone. <!-- src: ARCH § V3 combiner (dev only, Addendum 3) -->
+
 ## 7.6 Exploratory V2 evaluation (deviation)
 
 - **Deviation.** After the dev numbers were seen, and with V1's eval result known, the pre-registration was amended (addendum 2): Flan-T5-Large would be run on eval once, as an exploratory result and not as a pre-registered success. DeBERTa-v3-Large was not run on eval. <!-- src: docs/v2_preregistration.md addendum 2; ARCH § V2 verifier screening and exploratory eval -->

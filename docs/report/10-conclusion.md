@@ -10,12 +10,12 @@ What the evaluations show:
 
 - Retrieval over the small regulatory corpus works well: headline Recall@5 is 0.925, against 0.165 for chance.
 - The legal-bert classifier beats DeBERTa-v3 on validation but barely beats TF-IDF, and has no test score.
-- The NLI verifier, used as a claim checker, misses its target: eval precision for "unsupported" is 0.284, and it flags 63 of 121 supported claims. A second verifier (MiniCheck-Flan-T5-Large) missed its pre-registered dev bar; its exploratory eval precision is 0.238, against a base rate of 0.239. Neither verifier demonstrably beats flagging at random on precision.
+- The NLI verifier, used as a claim checker, misses its target: eval precision for "unsupported" is 0.284, and it flags 63 of 121 supported claims. A second verifier (MiniCheck-Flan-T5-Large) missed its pre-registered dev bar; its exploratory eval precision is 0.238, against a base rate of 0.239, and a dev-only combination of the two scorers also missed the bar. Neither verifier demonstrably beats flagging at random on precision.
 - Regeneration guided by the verifier gave no measurable reduction in the rate of unsupported claims; all paired intervals include zero.
 
 The main result is therefore negative. With this verifier, claim-level NLI checking does not yet make generated clause summaries more faithful.
 
-<!-- src: Chapters 5, 6, 7, 8, 9; ARCH § Verifier evaluation result (F8), § V2 verifier screening and exploratory eval, § Regeneration ablation result (F9) -->
+<!-- src: Chapters 5, 6, 7, 8, 9; ARCH § Verifier evaluation result (F8), § V2 verifier screening and exploratory eval, § V3 combiner (dev only, Addendum 3), § Regeneration ablation result (F9) -->
 
 ## 10.2 Future work
 
